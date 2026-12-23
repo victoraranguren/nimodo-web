@@ -8,6 +8,7 @@ type ShortcutCategory =
   | "LSP"
   | "Git"
   | "Terminal"
+  | "Media"
   | "Web3"
   | "Layout";
 
@@ -52,6 +53,9 @@ const SHORTCUTS: readonly ShortcutItem[] = [
   { keys: "Ctrl+B", action: "Toggle File Explorer Sidebar", category: "Layout" },
   { keys: "Ctrl+Shift+M", action: "Toggle Problems / Linters Panel", category: "Layout" },
   { keys: "Ctrl+Q / Alt+F4", action: "Quit nimodo (or click × Quit / power button)", category: "Layout" },
+  { keys: "Space / Left / Right (Media)", action: "Play or pause animated GIF & video, or step frame by frame", category: "Media" },
+  { keys: "+ / - / 0 / G (Media)", action: "Zoom in/out, fit to pane, and toggle transparency checkerboard grid", category: "Media" },
+  { keys: "E / Alt+V (on .svg)", action: "Toggle SVG visual preview and XML source code (auto-reloads on save)", category: "Media" },
   { keys: "Alt+B", action: "Toggle Standard / Blockchain Mode", category: "Web3" },
   { keys: "Ctrl+Shift+B", action: "Open Blockchain Security & Rent/Slot Inspector", category: "Web3" },
 ];
@@ -63,6 +67,7 @@ const CATEGORIES = [
   "LSP",
   "Git",
   "Terminal",
+  "Media",
   "Web3",
   "Layout",
 ] as const;

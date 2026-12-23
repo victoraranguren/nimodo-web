@@ -1,9 +1,9 @@
 import {
   Blocks,
-  Code2,
   Columns2,
   FolderTree,
   GitBranch,
+  Image as ImageIcon,
   Layers,
   Palette,
   PanelLeft,
@@ -30,9 +30,9 @@ const CORE_CAPABILITIES = [
   },
   {
     icon: Zap,
-    title: "Incremental LSP + Bun Linters",
+    title: "Incremental LSP, Solidity & Bun Linters",
     description:
-      "Built-in JSON-RPC LSP for rust-analyzer, vtsls, gopls, and solidity-language-server using incremental didChange sync, 80 ms debounce, and UTF-16 column mapping alongside ultra-fast Bun linters.",
+      "Built-in JSON-RPC LSP for rust-analyzer, vtsls, gopls, and solidity-language-server with incremental didChange sync, native Solidity 0.8.x highlighting, and ultra-fast Bun linters.",
   },
   {
     icon: GitBranch,
@@ -65,10 +65,10 @@ const CORE_CAPABILITIES = [
       "Press Ctrl+Shift+X to search open-vsx.org, download .vsix color themes and icon packs (Material Icon Theme, vscode-icons, Symbols), and install Bun-powered linters live.",
   },
   {
-    icon: Code2,
-    title: "Native Solidity 0.8.x & Pure-Rust Core",
+    icon: ImageIcon,
+    title: "Built-in Media Viewer (Images, SVG, GIF & Video)",
     description:
-      "Ships with custom Solidity 0.8.x syntax highlighting alongside Rust, TypeScript, Next.js, and Go, plus zero-spawn pure-Rust $PATH resolution inside a single 6.5 MB binary.",
+      "Preview PNG, JPG, WebP, SVG, animated GIFs, and MP4/WebM videos right inside editor tabs via a TrueColor half-block renderer with zoom, alpha grid, playback timeline, and E / Alt+V toggle to edit SVG XML.",
   },
 ] as const;
 
