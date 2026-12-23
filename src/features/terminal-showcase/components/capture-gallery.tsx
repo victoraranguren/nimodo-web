@@ -149,6 +149,7 @@ export function CaptureGallery() {
                 alt=""
                 width={item.width}
                 height={item.height}
+                loading="eager"
                 className="block h-auto w-full opacity-90 transition-opacity group-hover:opacity-100"
               />
               <div className="flex items-center justify-between px-3.5 py-2.5 font-mono text-xs">
