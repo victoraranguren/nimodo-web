@@ -1,4 +1,5 @@
 import { Benchmarks } from "@/features/benchmarks";
+import { BuilderSection } from "@/features/builder";
 import { Capabilities } from "@/features/capabilities";
 import { Hero } from "@/features/hero";
 import { Shortcuts } from "@/features/shortcuts";
@@ -15,6 +16,7 @@ export default function HomePage() {
         <Capabilities />
         <Benchmarks />
         <Shortcuts />
+        <BuilderSection />
       </main>
       <SiteFooter />
     </>

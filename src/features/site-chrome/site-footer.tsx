@@ -12,7 +12,34 @@ export function SiteFooter() {
               nimodo v{SITE_CONFIG.version}
             </p>
             <p className="text-xs text-[var(--fg-muted)]">
-              100% Free &amp; Open Source. Dual licensed under MIT and Apache-2.0.
+              Built by{" "}
+              <a
+                href={SITE_CONFIG.author.githubUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="text-[var(--fg-secondary)] underline-offset-2 hover:text-[var(--fg-primary)] hover:underline"
+              >
+                {SITE_CONFIG.author.name}
+              </a>{" "}
+              (
+              <a
+                href={SITE_CONFIG.author.cubicoUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="text-[var(--fg-secondary)] underline-offset-2 hover:text-[var(--accent-web3)] hover:underline"
+              >
+                Cubico
+              </a>{" "}
+              ·{" "}
+              <a
+                href={SITE_CONFIG.author.tuyTechUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="text-[var(--fg-secondary)] underline-offset-2 hover:text-[var(--accent-primary)] hover:underline"
+              >
+                TUY TECH
+              </a>
+              ). Dual licensed under MIT and Apache-2.0.
             </p>
           </div>
         </div>

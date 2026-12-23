@@ -46,6 +46,12 @@ export function SiteHeader() {
           >
             Keybindings
           </a>
+          <a
+            href="#builder"
+            className="text-[var(--fg-secondary)] transition-colors hover:text-[var(--fg-primary)]"
+          >
+            Builder
+          </a>
         </nav>
 
         <div className="flex items-center gap-3">

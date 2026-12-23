@@ -110,9 +110,9 @@ export function Hero() {
     <section className="mx-auto max-w-6xl px-6 pb-16 pt-14 sm:pt-20">
       <div className="grid items-center gap-12 lg:grid-cols-[0.95fr_1.15fr] lg:gap-10">
         <div className="min-w-0 space-y-6">
-          <div className="flex items-center gap-3.5">
-            <NimodoLogo size={48} />
-            <span className="font-mono text-3xl font-bold tracking-tight text-[var(--fg-primary)]">
+          <div className="flex items-center gap-4">
+            <NimodoLogo size={62} />
+            <span className="font-mono text-4xl font-bold tracking-tight text-white sm:text-5xl">
               nimodo
             </span>
           </div>
