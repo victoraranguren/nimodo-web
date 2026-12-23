@@ -27,6 +27,8 @@
   --scrollbar-track: #0e1019;
   --scrollbar-thumb: #364166;
   scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 @supports not (scrollbar-color: auto) {
@@ -104,5 +106,101 @@ body {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+}
+
+/* Hero capture cards: subtle press & hover gated to fine pointers */
+.hero-capture-card {
+  transition:
+    transform 180ms var(--ease-out),
+    border-color 180ms ease;
+}
+
+.hero-capture-card:active {
+  transform: scale(0.99);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hero-capture-card:hover {
+    transform: translateY(-2px) scale(1.012);
+  }
+}
+
+/* Native <dialog> lightbox modal with GPU-composited zoom & smooth exit */
+.capture-lightbox {
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--fg-primary);
+  max-width: min(94vw, 1320px);
+  width: 100%;
+  max-height: 92dvh;
+  overflow: visible;
+  transform-origin: center;
+  opacity: 0;
+  transform: scale(0.94);
+  transition:
+    opacity 240ms var(--ease-out),
+    transform 240ms var(--ease-out),
+    display 240ms allow-discrete,
+    overlay 240ms allow-discrete;
+}
+
+.capture-lightbox[open] {
+  opacity: 1;
+  transform: scale(1);
+}
+
+@starting-style {
+  .capture-lightbox[open] {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+}
+
+.capture-lightbox:modal {
+  overscroll-behavior: contain;
+}
+
+.capture-lightbox::backdrop {
+  background: rgb(5 7 12 / 0.82);
+  backdrop-filter: blur(8px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+  opacity: 0;
+  transition:
+    opacity 240ms var(--ease-out),
+    display 240ms allow-discrete,
+    overlay 240ms allow-discrete;
+}
+
+.capture-lightbox[open]::backdrop {
+  opacity: 1;
+}
+
+@starting-style {
+  .capture-lightbox[open]::backdrop {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-capture-card,
+  .hero-capture-card:hover,
+  .hero-capture-card:active {
+    transform: none;
+    transition: border-color 150ms ease;
+  }
+
+  .capture-lightbox,
+  .capture-lightbox[open] {
+    transform: none;
+  }
+
+  @starting-style {
+    .capture-lightbox[open] {
+      transform: none;
+    }
   }
 }
