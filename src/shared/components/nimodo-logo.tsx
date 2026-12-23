@@ -1,20 +1,20 @@
 import { useId } from "react";
 
-interface NovimLogoProps {
+interface NimodoLogoProps {
   size?: number;
   decorative?: boolean;
   className?: string;
 }
 
 /**
- * Official novim geometric mark: an architectural outer block framing two
+ * Official nimodo geometric mark: an architectural outer block framing two
  * equal white squares arranged symmetrically along the diagonal.
  */
-export function NovimLogo({
+export function NimodoLogo({
   size = 36,
   decorative = false,
   className,
-}: NovimLogoProps) {
+}: NimodoLogoProps) {
   const uid = useId();
   const frameGrad = `${uid}-frame`;
   const strokeGrad = `${uid}-stroke`;
@@ -28,7 +28,7 @@ export function NovimLogo({
       fill="none"
       className={className}
       role={decorative ? undefined : "img"}
-      aria-label={decorative ? undefined : "novim logo"}
+      aria-label={decorative ? undefined : "nimodo logo"}
       aria-hidden={decorative ? true : undefined}
     >
       <defs>

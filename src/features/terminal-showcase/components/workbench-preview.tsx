@@ -292,7 +292,7 @@ export function WorkbenchPreview() {
         </div>
       </div>
 
-      {/* Simulated novim TUI window */}
+      {/* Simulated nimodo TUI window */}
       <div
         className="overflow-hidden rounded-xl border font-mono text-xs shadow-2xl sm:text-[13px]"
         style={{
@@ -452,7 +452,7 @@ export function WorkbenchPreview() {
             >
               <div
                 role="tablist"
-                aria-label="Open files in novim preview"
+                aria-label="Open files in nimodo preview"
                 className="flex overflow-x-auto"
               >
                 {SAMPLE_FILES.map((file, idx) => {
@@ -474,7 +474,7 @@ export function WorkbenchPreview() {
                       tabIndex={selected ? 0 : -1}
                       onClick={() => selectFile(idx)}
                       onKeyDown={(e) => handleTabKeyDown(e, idx)}
-                      className="novim-tab inline-flex min-h-9 shrink-0 cursor-pointer items-center gap-2 px-4 py-2 text-xs transition-colors"
+                      className="nimodo-tab inline-flex min-h-9 shrink-0 cursor-pointer items-center gap-2 px-4 py-2 text-xs transition-colors"
                       style={
                         {
                           backgroundColor: selected ? activeTheme.bg : activeTheme.tabBar,
@@ -854,7 +854,7 @@ export function WorkbenchPreview() {
                 color: activeTheme.statusInk,
               }}
             >
-              NOVIM · {web3Mode ? "WEB3" : "STD"} · EDITOR
+              NIMODO · {web3Mode ? "WEB3" : "STD"} · EDITOR
             </span>
             <span style={{ color: activeTheme.fg }}>main · 2*</span>
             <span

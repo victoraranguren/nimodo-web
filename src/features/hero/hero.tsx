@@ -2,7 +2,7 @@ import { ArrowDown, Github, ShieldCheck, Terminal } from "lucide-react";
 
 import { SITE_CONFIG } from "@/core/site-config";
 import { CopyCommand } from "@/shared/components/copy-command";
-import { NovimLogo } from "@/shared/components/novim-logo";
+import { NimodoLogo } from "@/shared/components/nimodo-logo";
 
 export function Hero() {
   return (
@@ -10,7 +10,7 @@ export function Hero() {
       <div className="grid items-center gap-12 lg:grid-cols-[1.15fr_0.85fr]">
         <div className="min-w-0 space-y-6">
           <div className="flex items-center gap-4">
-            <NovimLogo size={56} />
+            <NimodoLogo size={56} />
             <div className="space-y-0.5">
               <p className="font-mono text-xs font-semibold uppercase tracking-widest text-[var(--accent-primary)]">
                 Rust Terminal IDE · v{SITE_CONFIG.version} · Open Source
@@ -40,7 +40,7 @@ export function Hero() {
             />
             <p className="font-mono text-xs text-[var(--fg-muted)]">
               Requires Rust 1.85+. Launch with{" "}
-              <code className="text-[var(--fg-secondary)]">novim .</code> or Blockchain Mode via{" "}
+              <code className="text-[var(--fg-secondary)]">nimodo .</code> or Blockchain Mode via{" "}
               <code className="text-[var(--accent-web3)]">{SITE_CONFIG.web3LaunchCommand}</code>
             </p>
           </div>
@@ -102,7 +102,7 @@ export function Hero() {
                 security rules, inline Account byte and Rent calculators, storage slot packing
                 hints, and headless CI checks via{" "}
                 <code className="font-mono text-xs text-[var(--accent-web3)]">
-                  novim audit --ci
+                  nimodo audit --ci
                 </code>
                 .
               </p>

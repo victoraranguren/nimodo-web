@@ -1,15 +1,15 @@
 import { SITE_CONFIG } from "@/core/site-config";
-import { NovimLogo } from "@/shared/components/novim-logo";
+import { NimodoLogo } from "@/shared/components/nimodo-logo";
 
 export function SiteFooter() {
   return (
     <footer className="border-t border-[var(--border-subtle)] bg-[var(--surface-elevated)]">
       <div className="mx-auto flex max-w-6xl flex-col gap-6 px-6 py-12 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-3">
-          <NovimLogo size={28} decorative />
+          <NimodoLogo size={28} decorative />
           <div>
             <p className="font-mono text-sm font-semibold text-[var(--fg-primary)]">
-              novim v{SITE_CONFIG.version}
+              nimodo v{SITE_CONFIG.version}
             </p>
             <p className="text-xs text-[var(--fg-muted)]">
               100% Free &amp; Open Source. Dual licensed under MIT and Apache-2.0.
@@ -44,7 +44,7 @@ export function SiteFooter() {
           </a>
           <a
             href="/logo.svg"
-            download="novim-logo.svg"
+            download="nimodo-logo.svg"
             className="transition-colors hover:text-[var(--fg-primary)]"
           >
             Download SVG Logo

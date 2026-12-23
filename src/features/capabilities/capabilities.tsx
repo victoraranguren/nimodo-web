@@ -150,7 +150,7 @@ export function Capabilities() {
               </h2>
               <p className="text-sm leading-relaxed text-[var(--fg-secondary)] sm:text-base">
                 Toggle Blockchain Mode anytime with Alt+B or launch with{" "}
-                <code className="font-mono text-xs text-[var(--fg-primary)]">novim --web3 .</code>.
+                <code className="font-mono text-xs text-[var(--fg-primary)]">nimodo --web3 .</code>.
                 Comment and string-aware rules inspect vulnerabilities, Rent costs, and EVM
                 storage slots as you type, or run headless pre-audits in CI.
               </p>

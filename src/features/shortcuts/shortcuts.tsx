@@ -51,7 +51,7 @@ const SHORTCUTS: readonly ShortcutItem[] = [
   { keys: "Ctrl+Shift+X", action: "Open VSX Marketplace (Color Themes, Icon Themes, Bun Linters)", category: "Layout" },
   { keys: "Ctrl+B", action: "Toggle File Explorer Sidebar", category: "Layout" },
   { keys: "Ctrl+Shift+M", action: "Toggle Problems / Linters Panel", category: "Layout" },
-  { keys: "Ctrl+Q / Alt+F4", action: "Quit novim (or click × Quit / power button)", category: "Layout" },
+  { keys: "Ctrl+Q / Alt+F4", action: "Quit nimodo (or click × Quit / power button)", category: "Layout" },
   { keys: "Alt+B", action: "Toggle Standard / Blockchain Mode", category: "Web3" },
   { keys: "Ctrl+Shift+B", action: "Open Blockchain Security & Rent/Slot Inspector", category: "Web3" },
 ];
@@ -135,7 +135,7 @@ export function Shortcuts() {
 
       <div className="overflow-x-auto rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-elevated)]">
         <table className="w-full border-collapse text-left text-sm">
-          <caption className="sr-only">novim VS Code keyboard shortcuts reference</caption>
+          <caption className="sr-only">nimodo VS Code keyboard shortcuts reference</caption>
           <thead>
             <tr className="border-b border-[var(--border-subtle)] text-xs uppercase tracking-wider text-[var(--fg-muted)]">
               <th scope="col" className="px-5 py-3.5 font-semibold">
