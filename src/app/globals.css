@@ -84,11 +84,11 @@ body {
 }
 
 /* Active tab underline using a pseudo-element border so it survives Forced Colors Mode */
-.vcode-tab {
+.novim-tab {
   position: relative;
 }
 
-.vcode-tab[aria-selected="true"]::after {
+.novim-tab[aria-selected="true"]::after {
   content: "";
   position: absolute;
   inset: auto 0 0 0;
@@ -96,7 +96,7 @@ body {
 }
 
 @media (forced-colors: active) {
-  .vcode-tab[aria-selected="true"]::after {
+  .novim-tab[aria-selected="true"]::after {
     border-block-end: 3px solid Highlight;
   }
 }

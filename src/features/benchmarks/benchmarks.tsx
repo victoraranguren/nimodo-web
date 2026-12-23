@@ -72,7 +72,7 @@ export function Benchmarks() {
         </h2>
         <p className="text-sm leading-relaxed text-[var(--fg-secondary)] sm:text-base">
           Measured with the built-in release stress suite on an AMD Ryzen 5 8600G (Linux). Even
-          with 250 tabs open and 10,000-line smart contracts, vcode stays under 37 MB of RAM.
+          with 250 tabs open and 10,000-line smart contracts, novim stays under 37 MB of RAM.
         </p>
       </div>
 
@@ -98,7 +98,7 @@ export function Benchmarks() {
       <div className="overflow-x-auto rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-elevated)]">
         <table className="w-full border-collapse text-left text-sm">
           <caption className="sr-only">
-            vcode release stress benchmark measurements
+            novim release stress benchmark measurements
           </caption>
           <thead>
             <tr className="border-b border-[var(--border-subtle)] text-xs uppercase tracking-wider text-[var(--fg-muted)]">

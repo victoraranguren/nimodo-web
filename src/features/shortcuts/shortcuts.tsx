@@ -43,14 +43,15 @@ const SHORTCUTS: readonly ShortcutItem[] = [
   { keys: "Alt+N / Ctrl+Shift+W", action: "Create New Terminal Session / Close Active Session", category: "Terminal" },
   { keys: "F2 (in Terminal)", action: "Rename Active Terminal Alias Inline", category: "Terminal" },
   { keys: "Alt+Up / Alt+Down (Terminal)", action: "Switch Between Active Terminal Sessions", category: "Terminal" },
+  { keys: "Drag / Dbl-Click / Ctrl+C", action: "Select text or wrapped hashes in Terminal & copy (Right-click copies/pastes)", category: "Terminal" },
   { keys: "Shift+PgUp / PgDn / End", action: "Scroll 500-Line Terminal Scrollback / Return to Live", category: "Terminal" },
   { keys: "Alt+Shift+Left / Right", action: "Resize File Explorer Sidebar (or drag its right border)", category: "Layout" },
-  { keys: "Ctrl+Scroll / Ctrl+= / - / 0", action: "Zoom In / Out / Reset (Live Alacritty & Kitty IPC)", category: "Layout" },
+  { keys: "Ctrl+Scroll / Ctrl+= / - / 0", action: "Independent Editor & Terminal Zoom (Live Alacritty & Kitty IPC)", category: "Layout" },
   { keys: "Alt+T", action: "Open Color Theme Picker with Live Preview", category: "Layout" },
   { keys: "Ctrl+Shift+X", action: "Open VSX Marketplace (Color Themes, Icon Themes, Bun Linters)", category: "Layout" },
   { keys: "Ctrl+B", action: "Toggle File Explorer Sidebar", category: "Layout" },
   { keys: "Ctrl+Shift+M", action: "Toggle Problems / Linters Panel", category: "Layout" },
-  { keys: "Ctrl+Q / Alt+F4", action: "Quit vcode (or click × Quit / power button)", category: "Layout" },
+  { keys: "Ctrl+Q / Alt+F4", action: "Quit novim (or click × Quit / power button)", category: "Layout" },
   { keys: "Alt+B", action: "Toggle Standard / Blockchain Mode", category: "Web3" },
   { keys: "Ctrl+Shift+B", action: "Open Blockchain Security & Rent/Slot Inspector", category: "Web3" },
 ];
@@ -134,7 +135,7 @@ export function Shortcuts() {
 
       <div className="overflow-x-auto rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-elevated)]">
         <table className="w-full border-collapse text-left text-sm">
-          <caption className="sr-only">vcode VS Code keyboard shortcuts reference</caption>
+          <caption className="sr-only">novim VS Code keyboard shortcuts reference</caption>
           <thead>
             <tr className="border-b border-[var(--border-subtle)] text-xs uppercase tracking-wider text-[var(--fg-muted)]">
               <th scope="col" className="px-5 py-3.5 font-semibold">

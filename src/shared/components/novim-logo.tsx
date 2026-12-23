@@ -1,20 +1,20 @@
 import { useId } from "react";
 
-interface VCodeLogoProps {
+interface NovimLogoProps {
   size?: number;
   decorative?: boolean;
   className?: string;
 }
 
 /**
- * Official vcode geometric mark: an architectural outer block framing two
+ * Official novim geometric mark: an architectural outer block framing two
  * equal white squares arranged symmetrically along the diagonal.
  */
-export function VCodeLogo({
+export function NovimLogo({
   size = 36,
   decorative = false,
   className,
-}: VCodeLogoProps) {
+}: NovimLogoProps) {
   const uid = useId();
   const frameGrad = `${uid}-frame`;
   const strokeGrad = `${uid}-stroke`;
@@ -28,7 +28,7 @@ export function VCodeLogo({
       fill="none"
       className={className}
       role={decorative ? undefined : "img"}
-      aria-label={decorative ? undefined : "vcode logo"}
+      aria-label={decorative ? undefined : "novim logo"}
       aria-hidden={decorative ? true : undefined}
     >
       <defs>

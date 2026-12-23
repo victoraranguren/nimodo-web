@@ -44,13 +44,13 @@ const CORE_CAPABILITIES = [
     icon: Terminal,
     title: "VS Code Multi-Session Terminal",
     description:
-      "Spawn multiple independent PTY shells with [+ New] or Alt+N, rename any session inline with [Alias] or F2, switch or kill sessions from the right-hand sidebar, and browse 500 lines of interactive scrollback.",
+      "Spawn multiple PTY shells with [+ New] or Alt+N, rename sessions with F2, browse 500 lines of scrollback, and drag or double-click to select and copy complete wrapped hashes with Ctrl+C or right-click.",
   },
   {
     icon: PanelLeft,
-    title: "Resizable Sidebar & Live Font Zoom",
+    title: "Resizable Sidebar & Independent Zoom",
     description:
-      "Drag the Explorer border (16 to 64 cols) or use Alt+Shift+Arrows, persisted in config.json. Zoom in and out with Ctrl+Scroll or Ctrl+=/Ctrl+- with real live font IPC on Alacritty and Kitty.",
+      "Drag the Explorer border (16 to 64 cols) or use Alt+Shift+Arrows, persisted in config.json. Set independent Editor and Terminal zoom levels with Ctrl+Scroll or Ctrl+=/Ctrl+- via live Alacritty and Kitty IPC.",
   },
   {
     icon: FolderTree,
@@ -150,7 +150,7 @@ export function Capabilities() {
               </h2>
               <p className="text-sm leading-relaxed text-[var(--fg-secondary)] sm:text-base">
                 Toggle Blockchain Mode anytime with Alt+B or launch with{" "}
-                <code className="font-mono text-xs text-[var(--fg-primary)]">vcode --web3 .</code>.
+                <code className="font-mono text-xs text-[var(--fg-primary)]">novim --web3 .</code>.
                 Comment and string-aware rules inspect vulnerabilities, Rent costs, and EVM
                 storage slots as you type, or run headless pre-audits in CI.
               </p>

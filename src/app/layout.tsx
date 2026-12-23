@@ -17,10 +17,10 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "vcode | VS Code Inside Your Terminal",
+  title: "novim | VS Code Inside Your Terminal",
   description: SITE_CONFIG.description,
   openGraph: {
-    title: "vcode | VS Code Inside Your Terminal",
+    title: "novim | VS Code Inside Your Terminal",
     description: SITE_CONFIG.description,
     type: "website",
   },

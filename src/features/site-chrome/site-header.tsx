@@ -1,7 +1,7 @@
 import { Github } from "lucide-react";
 
 import { SITE_CONFIG } from "@/core/site-config";
-import { VCodeLogo } from "@/shared/components/vcode-logo";
+import { NovimLogo } from "@/shared/components/novim-logo";
 
 export function SiteHeader() {
   return (
@@ -11,8 +11,8 @@ export function SiteHeader() {
           href="#"
           className="inline-flex items-center gap-3 font-mono text-lg font-bold tracking-tight text-[var(--fg-primary)]"
         >
-          <VCodeLogo size={32} decorative />
-          <span>vcode</span>
+          <NovimLogo size={32} decorative />
+          <span>novim</span>
         </a>
 
         <nav aria-label="Primary" className="hidden items-center gap-7 text-sm md:flex">

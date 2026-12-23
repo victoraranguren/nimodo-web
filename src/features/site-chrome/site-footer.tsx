@@ -1,15 +1,15 @@
 import { SITE_CONFIG } from "@/core/site-config";
-import { VCodeLogo } from "@/shared/components/vcode-logo";
+import { NovimLogo } from "@/shared/components/novim-logo";
 
 export function SiteFooter() {
   return (
     <footer className="border-t border-[var(--border-subtle)] bg-[var(--surface-elevated)]">
       <div className="mx-auto flex max-w-6xl flex-col gap-6 px-6 py-12 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-3">
-          <VCodeLogo size={28} decorative />
+          <NovimLogo size={28} decorative />
           <div>
             <p className="font-mono text-sm font-semibold text-[var(--fg-primary)]">
-              vcode v{SITE_CONFIG.version}
+              novim v{SITE_CONFIG.version}
             </p>
             <p className="text-xs text-[var(--fg-muted)]">
               100% Free &amp; Open Source. Dual licensed under MIT and Apache-2.0.
@@ -44,7 +44,7 @@ export function SiteFooter() {
           </a>
           <a
             href="/logo.svg"
-            download="vcode-logo.svg"
+            download="novim-logo.svg"
             className="transition-colors hover:text-[var(--fg-primary)]"
           >
             Download SVG Logo
