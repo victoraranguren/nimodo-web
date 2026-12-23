@@ -4,7 +4,7 @@ import { SITE_CONFIG } from "@/core/site-config";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "nimodo Terminal IDE",
+    name: "nimodo Terminal Code Editor",
     short_name: "nimodo",
     description: SITE_CONFIG.tagline,
     start_url: "/",

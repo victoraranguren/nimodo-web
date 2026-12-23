@@ -68,7 +68,7 @@ export function Benchmarks() {
           Verified Release Benchmarks
         </p>
         <h2 className="text-2xl font-bold tracking-tight text-[var(--fg-primary)] sm:text-3xl">
-          IDE ergonomics at native Rust speed
+          Editor ergonomics at native Rust speed
         </h2>
         <p className="text-sm leading-relaxed text-[var(--fg-secondary)] sm:text-base">
           Measured with the built-in release stress suite on an AMD Ryzen 5 8600G (Linux). Even
