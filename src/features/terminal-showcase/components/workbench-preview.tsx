@@ -39,7 +39,7 @@ function tokenColor(theme: PreviewTheme, kind: TokenKind): string {
 
 export function WorkbenchPreview() {
   const [activeFileIndex, setActiveFileIndex] = useState(0);
-  const [themeId, setThemeId] = useState<PreviewThemeId>("tokyo-night");
+  const [themeId, setThemeId] = useState<PreviewThemeId>("one-dark");
   const [web3Mode, setWeb3Mode] = useState(true);
   const [dockTab, setDockTab] = useState<"problems" | "terminal">("problems");
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);

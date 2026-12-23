@@ -8,8 +8,9 @@ export function TerminalShowcase() {
           Interactive Workbench Preview
         </h2>
         <p className="text-sm leading-relaxed text-[var(--fg-secondary)] sm:text-base">
-          Switch files, cycle all 5 built-in themes, and toggle Standard vs. Blockchain Mode to see
-          inline Anchor Rent calculation, Solidity storage slot packing, and real-time Error Lens.
+          Switch files, cycle all 6 built-in themes (including One Dark Pro), and toggle Standard
+          vs. Blockchain Mode to see inline Anchor Rent calculation, Solidity storage slot packing,
+          and real-time Error Lens.
         </p>
       </div>
       <WorkbenchPreview />

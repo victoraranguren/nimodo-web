@@ -1,4 +1,5 @@
 export type PreviewThemeId =
+  | "one-dark"
   | "tokyo-night"
   | "dark-plus"
   | "catppuccin"
@@ -28,6 +29,27 @@ export interface PreviewTheme {
 }
 
 export const PREVIEW_THEMES: readonly PreviewTheme[] = [
+  {
+    id: "one-dark",
+    label: "One Dark Pro",
+    bg: "#282c34",
+    sidebar: "#21252b",
+    activityBar: "#1c1f25",
+    tabBar: "#21252b",
+    cursorLine: "#2c313c",
+    border: "#343a46",
+    fg: "#abb2bf",
+    fgDim: "#5c6370",
+    accent: "#61afef",
+    accentWeb3: "#c678dd",
+    statusBar: "#21252b",
+    statusInk: "#181a1f",
+    keyword: "#c678dd",
+    fn: "#61afef",
+    type: "#e5c07b",
+    string: "#98c379",
+    comment: "#5c6370",
+  },
   {
     id: "tokyo-night",
     label: "Tokyo Night",
