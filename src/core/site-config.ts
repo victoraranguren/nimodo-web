@@ -9,6 +9,8 @@ export const SITE_CONFIG = {
   githubRepoUrl: "https://github.com/victoraranguren/nimodo",
   webRepoUrl: "https://github.com/victoraranguren/nimodo-web",
   installCommand:
+    "curl -fsSL https://raw.githubusercontent.com/victoraranguren/nimodo/main/install.sh | sh",
+  cargoInstallCommand:
     "cargo install --git https://github.com/victoraranguren/nimodo",
   web3LaunchCommand: "nimodo --web3 .",
   auditCommand: "nimodo audit . --ci",

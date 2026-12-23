@@ -126,6 +126,7 @@ const JSON_LD = {
       "@id": `${SITE_CONFIG.siteUrl}/#author`,
       name: SITE_CONFIG.author.name,
       alternateName: SITE_CONFIG.author.handle,
+      image: `${SITE_CONFIG.siteUrl}/victor-avatar.webp`,
       jobTitle: "Blockchain Engineer, CTO & Co-Founder",
       url: SITE_CONFIG.author.githubUrl,
       sameAs: [

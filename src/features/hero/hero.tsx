@@ -133,8 +133,8 @@ export function Hero() {
               label="installation command"
             />
             <p className="font-mono text-xs text-[var(--fg-muted)]">
-              Requires Rust 1.85+. Launch with{" "}
-              <code className="text-[var(--fg-secondary)]">nimodo .</code> or Blockchain Mode via{" "}
+              No Rust required (Linux x86_64). Launch with{" "}
+              <code className="text-[var(--fg-secondary)]">nimodo .</code> or{" "}
               <code className="text-[var(--accent-web3)]">{SITE_CONFIG.web3LaunchCommand}</code>
             </p>
           </div>

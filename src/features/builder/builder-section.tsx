@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { ArrowUpRight, Blocks, Github, Terminal, Users } from "lucide-react";
 
 import { SITE_CONFIG } from "@/core/site-config";
@@ -10,15 +11,26 @@ export function BuilderSection() {
       <div className="rounded-xl border border-[var(--border-strong)] bg-[var(--surface-elevated)] p-6 sm:p-10">
         <div className="grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
           <div className="space-y-4">
-            <p className="font-mono text-xs font-semibold uppercase tracking-widest text-[var(--accent-web3)]">
-              Built in Public · On-Chain Engineering
-            </p>
-            <h2 className="text-balance text-2xl font-bold tracking-tight text-[var(--fg-primary)] sm:text-3xl">
-              Crafted by {author.name}{" "}
-              <span className="font-mono text-xl font-semibold text-[var(--accent-primary)] sm:text-2xl">
-                ({author.handle})
-              </span>
-            </h2>
+            <div className="flex items-center gap-4">
+              <Image
+                src="/victor-avatar.webp"
+                alt="Victor Aranguren (@arangurendev)"
+                width={80}
+                height={80}
+                className="h-20 w-20 shrink-0 rounded-xl border border-[var(--border-strong)] object-cover"
+              />
+              <div className="min-w-0 space-y-1">
+                <p className="font-mono text-xs font-semibold uppercase tracking-widest text-[var(--accent-web3)]">
+                  Built in Public · On-Chain Engineering
+                </p>
+                <h2 className="text-balance text-2xl font-bold tracking-tight text-[var(--fg-primary)] sm:text-3xl">
+                  {author.name}{" "}
+                  <span className="font-mono text-lg font-semibold text-[var(--accent-primary)] sm:text-xl">
+                    ({author.handle})
+                  </span>
+                </h2>
+              </div>
+            </div>
             <p className="text-sm leading-relaxed text-[var(--fg-secondary)] sm:text-base">
               Blockchain engineer and self-taught builder since age 14, shipping production smart
               contracts in Rust, Anchor, and Solidity. I built nimodo to live inside the terminal
