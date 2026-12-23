@@ -8,7 +8,7 @@ interface VCodeLogoProps {
 
 /**
  * Official vcode geometric mark: an architectural outer block framing two
- * isometric inner cubes shifted cleanly toward the upper right.
+ * crisp white squares arranged along a clean rising diagonal.
  */
 export function VCodeLogo({
   size = 36,
@@ -77,47 +77,9 @@ export function VCodeLogo({
         strokeWidth="1.5"
       />
 
-      {/* Primary cube (anchored lower-left of center with clean breathing room) */}
-      <polygon points="46,52 65,63 46,74 27,63" fill="#8FB5FF" />
-      <polygon points="27,63 46,74 46,96 27,85" fill="#4E7AE8" />
-      <polygon points="65,63 46,74 46,96 65,85" fill="#2A479C" />
-      <polyline
-        points="27.5,63.3 46,74 64.5,63.3"
-        stroke="#C4DAFF"
-        strokeWidth="1.4"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <line
-        x1="46"
-        y1="74"
-        x2="46"
-        y2="95.5"
-        stroke="#8FB5FF"
-        strokeWidth="1.2"
-        strokeLinecap="round"
-      />
-
-      {/* Secondary cube (smaller, linked toward upper-right with a clean diagonal gap) */}
-      <polygon points="84,31 100,40 84,49 68,40" fill="#D2B8FF" />
-      <polygon points="68,40 84,49 84,68 68,59" fill="#9D76F2" />
-      <polygon points="100,40 84,49 84,68 100,59" fill="#5D3BAE" />
-      <polyline
-        points="68.5,40.3 84,49 99.5,40.3"
-        stroke="#EDE2FF"
-        strokeWidth="1.3"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <line
-        x1="84"
-        y1="49"
-        x2="84"
-        y2="67.5"
-        stroke="#D2B8FF"
-        strokeWidth="1.1"
-        strokeLinecap="round"
-      />
+      {/* Two crisp white geometric squares arranged diagonally */}
+      <rect x="32" y="64" width="32" height="32" rx="5" fill="#FFFFFF" />
+      <rect x="68" y="32" width="28" height="28" rx="4.5" fill="#FFFFFF" />
     </svg>
   );
 }
