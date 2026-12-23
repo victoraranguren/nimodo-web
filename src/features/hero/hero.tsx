@@ -128,9 +128,8 @@ export function Hero() {
           </h1>
 
           <p className="max-w-lg text-base leading-relaxed text-[var(--fg-secondary)] sm:text-lg">
-            Native Rust speed with VS Code muscle memory: color and icon themes, multi-cursor,
-            split panes, GitLens diffs, multi-session terminals, incremental LSP, Bun linters, and
-            live Blockchain Mode for Solana/Anchor and Solidity.
+            A fast, Rust-powered editor that runs right inside your terminal with the shortcuts,
+            themes, icons, and extensions you already use in VS Code.
           </p>
 
           <div className="w-full space-y-2.5 pt-1">
