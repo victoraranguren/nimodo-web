@@ -1,12 +1,12 @@
 # vcode-web
 
-Official website and interactive showcase for **[vcode](https://github.com/victoraranguren/vcode)**, the 100% open source Rust terminal IDE for fullstack and blockchain development.
+Official website and interactive showcase for **[vcode](https://github.com/victoraranguren/vcode)** (`v0.6.0`), the 100% open source Rust terminal IDE for fullstack and blockchain development.
 
 ## Stack & Architecture
 
 - **Next.js 15 (App Router, React 19)** + **TypeScript strict** (`noUncheckedIndexedAccess: true`) + **Tailwind CSS v4**
 - Organized with **Screaming Architecture + Scope Rule** (`src/app`, `src/core`, `src/features`, `src/shared`)
-- Includes the official `vcode` SVG logo ([public/logo.svg](public/logo.svg)) and interactive workbench preview (5 built-in themes + Standard / Blockchain Mode toggle)
+- Includes the official `vcode` SVG logo ([public/logo.svg](public/logo.svg)), verified release benchmarks, and an interactive `v0.6.0` workbench preview (6 built-in themes, VS Code Material Icon Theme toggle, draggable resizable Explorer sidebar, zoom controls, Standard / Blockchain Mode toggle, GitLens blame, and multi-session terminal with custom aliases)
 
 ## Scripts
 

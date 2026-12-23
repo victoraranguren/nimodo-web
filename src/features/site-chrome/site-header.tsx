@@ -15,7 +15,7 @@ export function SiteHeader() {
           <span>vcode</span>
         </a>
 
-        <nav aria-label="Primary" className="hidden items-center gap-8 text-sm md:flex">
+        <nav aria-label="Primary" className="hidden items-center gap-7 text-sm md:flex">
           <a
             href="#preview"
             className="text-[var(--fg-secondary)] transition-colors hover:text-[var(--fg-primary)]"
@@ -26,13 +26,19 @@ export function SiteHeader() {
             href="#architecture"
             className="text-[var(--fg-secondary)] transition-colors hover:text-[var(--fg-primary)]"
           >
-            Architecture
+            Features
           </a>
           <a
             href="#blockchain"
             className="text-[var(--fg-secondary)] transition-colors hover:text-[var(--fg-primary)]"
           >
             Blockchain Mode
+          </a>
+          <a
+            href="#benchmarks"
+            className="text-[var(--fg-secondary)] transition-colors hover:text-[var(--fg-primary)]"
+          >
+            Benchmarks
           </a>
           <a
             href="#shortcuts"

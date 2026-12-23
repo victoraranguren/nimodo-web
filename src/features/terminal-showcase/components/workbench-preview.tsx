@@ -6,19 +6,35 @@ import {
   Blocks,
   FileCode2,
   FolderOpen,
+  GitBranch,
+  Pencil,
+  Plus,
   Power,
   Search,
   Shield,
   Terminal as TerminalIcon,
+  X,
+  ZoomIn,
+  ZoomOut,
 } from "lucide-react";
 
 import {
+  EXTRA_TERMINAL_TEMPLATES,
+  INITIAL_TERMINAL_SESSIONS,
   PREVIEW_THEMES,
   SAMPLE_FILES,
+  type PreviewIconThemeId,
+  type PreviewTerminalSession,
   type PreviewTheme,
   type PreviewThemeId,
   type TokenKind,
 } from "../data/sample-files";
+
+const MIN_SIDEBAR_PX = 160;
+const MAX_SIDEBAR_PX = 300;
+const DEFAULT_SIDEBAR_PX = 216;
+const MIN_ZOOM = 80;
+const MAX_ZOOM = 130;
 
 function tokenColor(theme: PreviewTheme, kind: TokenKind): string {
   switch (kind) {
@@ -40,13 +56,31 @@ function tokenColor(theme: PreviewTheme, kind: TokenKind): string {
 export function WorkbenchPreview() {
   const [activeFileIndex, setActiveFileIndex] = useState(0);
   const [themeId, setThemeId] = useState<PreviewThemeId>("one-dark");
+  const [iconTheme, setIconTheme] = useState<PreviewIconThemeId>("material");
   const [web3Mode, setWeb3Mode] = useState(true);
-  const [dockTab, setDockTab] = useState<"problems" | "terminal">("problems");
+  const [dockTab, setDockTab] = useState<"problems" | "terminal">("terminal");
+  const [sidebarWidth, setSidebarWidth] = useState(DEFAULT_SIDEBAR_PX);
+  const [isResizing, setIsResizing] = useState(false);
+  const [zoomPercent, setZoomPercent] = useState(100);
+
+  const [terminals, setTerminals] = useState<PreviewTerminalSession[]>(() => [
+    ...INITIAL_TERMINAL_SESSIONS,
+  ]);
+  const [activeTermId, setActiveTermId] = useState<string>(
+    INITIAL_TERMINAL_SESSIONS[0]!.id,
+  );
+  const [renamingTermId, setRenamingTermId] = useState<string | null>(null);
+  const [aliasDraft, setAliasDraft] = useState("");
+  const nextTermCounter = useRef(3);
+
+  const dragOriginRef = useRef<{ x: number; width: number } | null>(null);
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
 
   const activeFile = SAMPLE_FILES[activeFileIndex] ?? SAMPLE_FILES[0]!;
   const activeTheme =
     PREVIEW_THEMES.find((t) => t.id === themeId) ?? PREVIEW_THEMES[0]!;
+  const activeTerm =
+    terminals.find((t) => t.id === activeTermId) ?? terminals[0]!;
 
   const visibleProblems = activeFile.lines
     .filter((line) => line.diagnostic && (web3Mode || !line.diagnostic.web3Only))
@@ -58,6 +92,11 @@ export function WorkbenchPreview() {
   const errorCount = visibleProblems.filter((p) => p.severity === "error").length;
   const warningCount = visibleProblems.filter((p) => p.severity === "warning").length;
 
+  function selectFile(idx: number) {
+    setActiveFileIndex(idx);
+    tabRefs.current[idx]?.scrollIntoView({ block: "nearest", inline: "nearest" });
+  }
+
   function handleTabKeyDown(event: React.KeyboardEvent, idx: number) {
     const count = SAMPLE_FILES.length;
     let next: number | null = null;
@@ -68,15 +107,105 @@ export function WorkbenchPreview() {
 
     if (next !== null) {
       event.preventDefault();
-      setActiveFileIndex(next);
+      selectFile(next);
       tabRefs.current[next]?.focus();
     }
   }
 
+  function handleResizePointerDown(event: React.PointerEvent<HTMLDivElement>) {
+    event.currentTarget.setPointerCapture(event.pointerId);
+    dragOriginRef.current = { x: event.clientX, width: sidebarWidth };
+    setIsResizing(true);
+  }
+
+  function handleResizePointerMove(event: React.PointerEvent<HTMLDivElement>) {
+    if (!dragOriginRef.current) return;
+    const delta = event.clientX - dragOriginRef.current.x;
+    const nextWidth = Math.min(
+      MAX_SIDEBAR_PX,
+      Math.max(MIN_SIDEBAR_PX, dragOriginRef.current.width + delta),
+    );
+    setSidebarWidth(nextWidth);
+  }
+
+  function handleResizePointerUp(event: React.PointerEvent<HTMLDivElement>) {
+    if (event.currentTarget.hasPointerCapture(event.pointerId)) {
+      event.currentTarget.releasePointerCapture(event.pointerId);
+    }
+    dragOriginRef.current = null;
+    setIsResizing(false);
+  }
+
+  function handleResizeKeyDown(event: React.KeyboardEvent<HTMLDivElement>) {
+    if (event.key === "ArrowLeft") {
+      event.preventDefault();
+      setSidebarWidth((w) => Math.max(MIN_SIDEBAR_PX, w - 16));
+    } else if (event.key === "ArrowRight") {
+      event.preventDefault();
+      setSidebarWidth((w) => Math.min(MAX_SIDEBAR_PX, w + 16));
+    } else if (event.key === "Home") {
+      event.preventDefault();
+      setSidebarWidth(MIN_SIDEBAR_PX);
+    } else if (event.key === "End") {
+      event.preventDefault();
+      setSidebarWidth(MAX_SIDEBAR_PX);
+    }
+  }
+
+  function spawnTerminalSession() {
+    const seq = nextTermCounter.current++;
+    const template =
+      EXTRA_TERMINAL_TEMPLATES[(seq - 3) % EXTRA_TERMINAL_TEMPLATES.length]!;
+    const created: PreviewTerminalSession = {
+      id: `term-${seq}`,
+      alias: template.alias,
+      lines: template.lines,
+    };
+    setTerminals((prev) => [...prev, created]);
+    setActiveTermId(created.id);
+    setDockTab("terminal");
+    setRenamingTermId(null);
+  }
+
+  function killTerminalSession(id: string) {
+    if (terminals.length <= 1) return;
+    setTerminals((prev) => {
+      const next = prev.filter((t) => t.id !== id);
+      if (activeTermId === id && next[0]) {
+        setActiveTermId(next[0].id);
+      }
+      return next;
+    });
+    if (renamingTermId === id) {
+      setRenamingTermId(null);
+    }
+  }
+
+  function startRenameActiveTerminal() {
+    setRenamingTermId(activeTerm.id);
+    setAliasDraft(activeTerm.alias);
+  }
+
+  function commitRename() {
+    const cleaned = aliasDraft.trim();
+    if (renamingTermId && cleaned.length > 0) {
+      setTerminals((prev) =>
+        prev.map((t) => (t.id === renamingTermId ? { ...t, alias: cleaned } : t)),
+      );
+    }
+    setRenamingTermId(null);
+  }
+
+  function adjustZoom(delta: number) {
+    setZoomPercent((prev) => Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, prev + delta)));
+  }
+
+  const scaledCodePx = Math.round((13 * zoomPercent) / 100);
+
   return (
     <div className="space-y-4">
       {/* Interactive controls above the simulated terminal */}
-      <div className="flex flex-wrap items-center justify-between gap-4">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Color theme">
           {PREVIEW_THEMES.map((theme) => {
             const selected = theme.id === themeId;
@@ -98,19 +227,69 @@ export function WorkbenchPreview() {
           })}
         </div>
 
-        <button
-          type="button"
-          aria-pressed={web3Mode}
-          onClick={() => setWeb3Mode((prev) => !prev)}
-          className={`inline-flex min-h-9 cursor-pointer items-center gap-2 rounded-md border px-3.5 font-mono text-xs font-semibold transition-colors ${
-            web3Mode
-              ? "border-[var(--accent-web3)] bg-[#bb9af7]/15 text-[var(--accent-web3)]"
-              : "border-[var(--border-strong)] bg-[var(--surface-elevated)] text-[var(--fg-secondary)]"
-          }`}
-        >
-          <Shield className="h-3.5 w-3.5" aria-hidden="true" />
-          <span>Mode: {web3Mode ? "WEB3 (Blockchain)" : "STD (Standard)"}</span>
-        </button>
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            aria-pressed={iconTheme === "material"}
+            onClick={() =>
+              setIconTheme((prev) => (prev === "material" ? "default" : "material"))
+            }
+            className={`min-h-9 cursor-pointer rounded-md border px-3 font-mono text-xs transition-colors ${
+              iconTheme === "material"
+                ? "border-[var(--accent-primary)] bg-[var(--surface-card)] text-[var(--fg-primary)]"
+                : "border-[var(--border-subtle)] bg-[var(--surface-elevated)] text-[var(--fg-secondary)]"
+            }`}
+          >
+            Icons: {iconTheme === "material" ? "Material Theme" : "Default"}
+          </button>
+
+          <div
+            className="inline-flex items-center rounded-md border border-[var(--border-subtle)] bg-[var(--surface-elevated)]"
+            role="group"
+            aria-label="Preview font zoom"
+          >
+            <button
+              type="button"
+              onClick={() => adjustZoom(-10)}
+              aria-label="Zoom out"
+              disabled={zoomPercent <= MIN_ZOOM}
+              className="inline-flex min-h-9 min-w-9 cursor-pointer items-center justify-center text-[var(--fg-secondary)] transition-colors hover:text-[var(--fg-primary)] disabled:cursor-not-allowed disabled:opacity-40"
+            >
+              <ZoomOut className="h-3.5 w-3.5" aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              onClick={() => setZoomPercent(100)}
+              aria-label="Reset zoom to 100 percent"
+              className="min-h-9 cursor-pointer border-x border-[var(--border-subtle)] px-2.5 font-mono text-xs text-[var(--fg-primary)]"
+            >
+              {zoomPercent}%
+            </button>
+            <button
+              type="button"
+              onClick={() => adjustZoom(10)}
+              aria-label="Zoom in"
+              disabled={zoomPercent >= MAX_ZOOM}
+              className="inline-flex min-h-9 min-w-9 cursor-pointer items-center justify-center text-[var(--fg-secondary)] transition-colors hover:text-[var(--fg-primary)] disabled:cursor-not-allowed disabled:opacity-40"
+            >
+              <ZoomIn className="h-3.5 w-3.5" aria-hidden="true" />
+            </button>
+          </div>
+
+          <button
+            type="button"
+            aria-pressed={web3Mode}
+            onClick={() => setWeb3Mode((prev) => !prev)}
+            className={`inline-flex min-h-9 cursor-pointer items-center gap-2 rounded-md border px-3.5 font-mono text-xs font-semibold transition-colors ${
+              web3Mode
+                ? "border-[var(--accent-web3)] bg-[#bb9af7]/15 text-[var(--accent-web3)]"
+                : "border-[var(--border-strong)] bg-[var(--surface-elevated)] text-[var(--fg-secondary)]"
+            }`}
+          >
+            <Shield className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>Mode: {web3Mode ? "WEB3" : "STD"}</span>
+          </button>
+        </div>
       </div>
 
       {/* Simulated vcode TUI window */}
@@ -122,16 +301,17 @@ export function WorkbenchPreview() {
           color: activeTheme.fg,
         }}
       >
-        <div className="grid min-h-[430px] grid-cols-[40px_1fr] md:grid-cols-[42px_210px_1fr]">
+        <div className="flex min-h-[455px]">
           {/* Activity Bar */}
           <div
-            className="flex flex-col items-center justify-between py-3"
+            className="flex w-[42px] shrink-0 flex-col items-center justify-between py-3"
             style={{ backgroundColor: activeTheme.activityBar }}
             aria-hidden="true"
           >
             <div className="flex flex-col items-center gap-4">
               <FolderOpen className="h-4 w-4" style={{ color: activeTheme.accent }} />
               <Search className="h-4 w-4" style={{ color: activeTheme.fgDim }} />
+              <GitBranch className="h-4 w-4" style={{ color: activeTheme.fgDim }} />
               <Blocks className="h-4 w-4" style={{ color: activeTheme.fgDim }} />
               <AlertTriangle
                 className="h-4 w-4"
@@ -153,28 +333,51 @@ export function WorkbenchPreview() {
             <Power className="h-4 w-4 text-[#f7768e]" />
           </div>
 
-          {/* File Explorer */}
+          {/* Resizable File Explorer */}
           <div
-            className="hidden border-r p-3 md:block"
+            className="hidden shrink-0 p-3 md:block"
             style={{
+              width: `${sidebarWidth}px`,
               backgroundColor: activeTheme.sidebar,
-              borderColor: activeTheme.border,
             }}
           >
-            <p
-              className="mb-3 text-[11px] font-bold tracking-wider uppercase"
-              style={{ color: activeTheme.fgDim }}
-            >
-              EXPLORER · WORKSPACE
-            </p>
+            <div className="mb-3 flex items-center justify-between">
+              <p
+                className="truncate text-[11px] font-bold tracking-wider uppercase"
+                style={{ color: activeTheme.fgDim }}
+              >
+                EXPLORER · WORKSPACE
+              </p>
+              <span className="text-[10px]" style={{ color: activeTheme.fgDim }}>
+                {Math.round(sidebarWidth / 8)}c
+              </span>
+            </div>
+
             <ul className="space-y-1">
               {SAMPLE_FILES.map((file, idx) => {
                 const isSelected = idx === activeFileIndex;
+                const fileColor =
+                  iconTheme === "material" ? file.materialIconColor : activeTheme.accent;
+                const folderColor =
+                  iconTheme === "material"
+                    ? file.materialFolderColor
+                    : activeTheme.fgDim;
                 return (
-                  <li key={file.id}>
+                  <li key={file.id} className="space-y-0.5">
+                    <div
+                      className="flex items-center gap-1.5 px-1.5 pt-1 text-[11px]"
+                      style={{ color: activeTheme.fgDim }}
+                    >
+                      <FolderOpen
+                        className="h-3 w-3 shrink-0"
+                        style={{ color: folderColor }}
+                        aria-hidden="true"
+                      />
+                      <span className="truncate">{file.folder}</span>
+                    </div>
                     <button
                       type="button"
-                      onClick={() => setActiveFileIndex(idx)}
+                      onClick={() => selectFile(idx)}
                       className="flex w-full cursor-pointer items-center justify-between rounded px-2 py-1.5 text-left transition-colors"
                       style={{
                         backgroundColor: isSelected
@@ -183,12 +386,22 @@ export function WorkbenchPreview() {
                         color: isSelected ? activeTheme.fg : activeTheme.fgDim,
                       }}
                     >
-                      <span className="flex items-center gap-2 truncate">
-                        <FileCode2
-                          className="h-3.5 w-3.5 shrink-0"
-                          style={{ color: activeTheme.accent }}
-                          aria-hidden="true"
-                        />
+                      <span className="flex items-center gap-2 truncate pl-2">
+                        {iconTheme === "material" ? (
+                          <span
+                            className="inline-block w-6 shrink-0 text-[10px] font-bold"
+                            style={{ color: fileColor }}
+                            aria-hidden="true"
+                          >
+                            {file.materialBadge}
+                          </span>
+                        ) : (
+                          <FileCode2
+                            className="h-3.5 w-3.5 shrink-0"
+                            style={{ color: fileColor }}
+                            aria-hidden="true"
+                          />
+                        )}
                         <span className="truncate">{file.name}</span>
                       </span>
                       {file.gitStatus && (
@@ -208,8 +421,27 @@ export function WorkbenchPreview() {
             </ul>
           </div>
 
+          {/* Interactive Draggable Sidebar Border */}
+          <div
+            role="separator"
+            aria-orientation="vertical"
+            aria-label="Resize file explorer sidebar"
+            aria-valuemin={MIN_SIDEBAR_PX}
+            aria-valuemax={MAX_SIDEBAR_PX}
+            aria-valuenow={sidebarWidth}
+            tabIndex={0}
+            onPointerDown={handleResizePointerDown}
+            onPointerMove={handleResizePointerMove}
+            onPointerUp={handleResizePointerUp}
+            onKeyDown={handleResizeKeyDown}
+            className="hidden w-1.5 shrink-0 cursor-col-resize touch-pan-y transition-colors md:block"
+            style={{
+              backgroundColor: isResizing ? activeTheme.accent : activeTheme.border,
+            }}
+          />
+
           {/* Main Editor + Dock Column */}
-          <div className="flex min-w-0 flex-col">
+          <div className="flex min-w-0 flex-1 flex-col">
             {/* Accessible WAI-ARIA Tab Bar */}
             <div
               className="flex items-center justify-between border-b"
@@ -225,6 +457,10 @@ export function WorkbenchPreview() {
               >
                 {SAMPLE_FILES.map((file, idx) => {
                   const selected = idx === activeFileIndex;
+                  const tabIconColor =
+                    iconTheme === "material"
+                      ? file.materialIconColor
+                      : activeTheme.accent;
                   return (
                     <button
                       key={file.id}
@@ -236,9 +472,9 @@ export function WorkbenchPreview() {
                       id={`tab-${file.id}`}
                       aria-selected={selected}
                       tabIndex={selected ? 0 : -1}
-                      onClick={() => setActiveFileIndex(idx)}
+                      onClick={() => selectFile(idx)}
                       onKeyDown={(e) => handleTabKeyDown(e, idx)}
-                      className="vcode-tab min-h-9 shrink-0 cursor-pointer px-4 py-2 text-xs transition-colors"
+                      className="vcode-tab inline-flex min-h-9 shrink-0 cursor-pointer items-center gap-2 px-4 py-2 text-xs transition-colors"
                       style={
                         {
                           backgroundColor: selected ? activeTheme.bg : activeTheme.tabBar,
@@ -247,7 +483,14 @@ export function WorkbenchPreview() {
                         } as React.CSSProperties
                       }
                     >
-                      {file.name}
+                      <span
+                        className="text-[10px] font-bold"
+                        style={{ color: tabIconColor }}
+                        aria-hidden="true"
+                      >
+                        {file.materialBadge}
+                      </span>
+                      <span>{file.name}</span>
                     </button>
                   );
                 })}
@@ -262,10 +505,13 @@ export function WorkbenchPreview() {
 
             {/* Breadcrumbs */}
             <div
-              className="px-4 py-1.5 text-[11px]"
+              className="flex items-center justify-between px-4 py-1.5 text-[11px]"
               style={{ color: activeTheme.fgDim }}
             >
-              {activeFile.breadcrumb.join(" › ")}
+              <span className="truncate">{activeFile.breadcrumb.join(" › ")}</span>
+              <span className="hidden shrink-0 sm:inline">
+                Drag border to resize · Ctrl+Scroll to zoom
+              </span>
             </div>
 
             {/* Code Canvas */}
@@ -274,6 +520,7 @@ export function WorkbenchPreview() {
               aria-labelledby={`tab-${activeFile.id}`}
               tabIndex={0}
               className="flex-1 overflow-x-auto px-2 pb-3"
+              style={{ fontSize: `${scaledCodePx}px` }}
             >
               {activeFile.lines.map((line) => {
                 const showDiag =
@@ -361,42 +608,125 @@ export function WorkbenchPreview() {
                         {line.web3Lens.text}
                       </span>
                     )}
+
+                    {!showDiag && !showLens && line.gitBlame && (
+                      <span
+                        className="ml-5 italic opacity-75"
+                        style={{ color: activeTheme.fgDim }}
+                      >
+                        {line.gitBlame}
+                      </span>
+                    )}
                   </div>
                 );
               })}
             </div>
 
-            {/* Bottom Dock (Problems / Terminal) */}
+            {/* Bottom Dock (Problems / VS Code Multi-Terminal) */}
             <div
-              className="border-t px-3 py-2"
+              className="border-t px-3 py-2.5"
               style={{
                 backgroundColor: activeTheme.sidebar,
                 borderColor: activeTheme.border,
               }}
             >
-              <div className="mb-2 flex items-center gap-4 text-[11px] font-semibold">
-                <button
-                  type="button"
-                  onClick={() => setDockTab("problems")}
-                  className="cursor-pointer uppercase tracking-wider"
-                  style={{
-                    color:
-                      dockTab === "problems" ? activeTheme.accent : activeTheme.fgDim,
-                  }}
-                >
-                  PROBLEMS ({visibleProblems.length})
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setDockTab("terminal")}
-                  className="cursor-pointer uppercase tracking-wider"
-                  style={{
-                    color:
-                      dockTab === "terminal" ? activeTheme.accent : activeTheme.fgDim,
-                  }}
-                >
-                  TERMINAL (zsh)
-                </button>
+              <div className="mb-2 flex flex-wrap items-center justify-between gap-2 text-[11px] font-semibold">
+                <div className="flex items-center gap-4">
+                  <button
+                    type="button"
+                    onClick={() => setDockTab("problems")}
+                    className="min-h-7 cursor-pointer uppercase tracking-wider"
+                    style={{
+                      color:
+                        dockTab === "problems" ? activeTheme.accent : activeTheme.fgDim,
+                    }}
+                  >
+                    PROBLEMS ({visibleProblems.length})
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setDockTab("terminal")}
+                    className="min-h-7 cursor-pointer uppercase tracking-wider"
+                    style={{
+                      color:
+                        dockTab === "terminal" ? activeTheme.accent : activeTheme.fgDim,
+                    }}
+                  >
+                    TERMINAL ({terminals.length})
+                  </button>
+                </div>
+
+                {dockTab === "terminal" && (
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    {renamingTermId === activeTerm.id ? (
+                      <form
+                        onSubmit={(e) => {
+                          e.preventDefault();
+                          commitRename();
+                        }}
+                        className="flex items-center gap-1.5"
+                      >
+                        <label htmlFor="terminal-alias-input" className="sr-only">
+                          Terminal session alias
+                        </label>
+                        <input
+                          id="terminal-alias-input"
+                          type="text"
+                          value={aliasDraft}
+                          onChange={(e) => setAliasDraft(e.target.value)}
+                          onKeyDown={(e) => {
+                            if (e.key === "Escape") setRenamingTermId(null);
+                          }}
+                          maxLength={18}
+                          autoFocus
+                          className="h-7 w-28 rounded border px-2 text-[11px]"
+                          style={{
+                            backgroundColor: activeTheme.bg,
+                            borderColor: activeTheme.accent,
+                            color: activeTheme.fg,
+                          }}
+                        />
+                        <button
+                          type="submit"
+                          className="min-h-7 cursor-pointer rounded px-2 text-[11px] font-bold"
+                          style={{
+                            backgroundColor: activeTheme.accent,
+                            color: activeTheme.statusInk,
+                          }}
+                        >
+                          Save
+                        </button>
+                      </form>
+                    ) : (
+                      <>
+                        <button
+                          type="button"
+                          onClick={spawnTerminalSession}
+                          className="inline-flex min-h-7 cursor-pointer items-center gap-1 rounded border px-2 py-0.5 text-[11px] transition-opacity hover:opacity-85"
+                          style={{
+                            borderColor: activeTheme.border,
+                            color: activeTheme.accent,
+                          }}
+                        >
+                          <Plus className="h-3 w-3" aria-hidden="true" />
+                          <span>New</span>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={startRenameActiveTerminal}
+                          className="inline-flex min-h-7 cursor-pointer items-center gap-1 rounded border px-2 py-0.5 text-[11px] transition-opacity hover:opacity-85"
+                          style={{
+                            borderColor: activeTheme.border,
+                            color: activeTheme.fg,
+                          }}
+                        >
+                          <Pencil className="h-3 w-3" aria-hidden="true" />
+                          <span>Alias</span>
+                        </button>
+                      </>
+                    )}
+                  </div>
+                )}
               </div>
 
               {dockTab === "problems" ? (
@@ -426,21 +756,82 @@ export function WorkbenchPreview() {
                   </ul>
                 )
               ) : (
-                <div className="space-y-0.5 text-xs">
-                  {activeFile.terminalOutput.map((line, i) => (
+                <div className="grid gap-3 sm:grid-cols-[1fr_165px]">
+                  <div className="min-w-0 space-y-0.5 overflow-x-auto text-xs">
+                    {activeTerm.lines.map((line, i) => (
+                      <p
+                        key={i}
+                        style={{
+                          color: line.startsWith("$")
+                            ? activeTheme.accent
+                            : line.includes("CRITICAL") || line.includes("HIGH")
+                              ? "#f7768e"
+                              : "#9ece6a",
+                        }}
+                      >
+                        {line}
+                      </p>
+                    ))}
+                  </div>
+
+                  {/* Right-Side VS Code Terminal Sessions List */}
+                  <div
+                    className="border-t pt-2 sm:border-l sm:border-t-0 sm:pl-3 sm:pt-0"
+                    style={{ borderColor: activeTheme.border }}
+                  >
                     <p
-                      key={i}
-                      style={{
-                        color: line.startsWith("$")
-                          ? activeTheme.accent
-                          : line.includes("CRITICAL") || line.includes("HIGH")
-                            ? "#f7768e"
-                            : "#9ece6a",
-                      }}
+                      className="mb-1 text-[10px] font-bold uppercase tracking-wider"
+                      style={{ color: activeTheme.fgDim }}
                     >
-                      {line}
+                      Sessions
                     </p>
-                  ))}
+                    <ul className="space-y-1">
+                      {terminals.map((term, idx) => {
+                        const isActive = term.id === activeTerm.id;
+                        return (
+                          <li key={term.id} className="flex items-center justify-between gap-1">
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setActiveTermId(term.id);
+                                setRenamingTermId(null);
+                              }}
+                              className="flex min-w-0 flex-1 cursor-pointer items-center gap-1.5 rounded px-1.5 py-1 text-left text-[11px]"
+                              style={{
+                                backgroundColor: isActive
+                                  ? activeTheme.cursorLine
+                                  : "transparent",
+                                color: isActive ? activeTheme.fg : activeTheme.fgDim,
+                              }}
+                            >
+                              <span
+                                style={{
+                                  color: isActive ? activeTheme.accent : "transparent",
+                                }}
+                                aria-hidden="true"
+                              >
+                                ▎
+                              </span>
+                              <span className="truncate">
+                                {idx + 1}: {term.alias}
+                              </span>
+                            </button>
+                            {terminals.length > 1 && (
+                              <button
+                                type="button"
+                                onClick={() => killTerminalSession(term.id)}
+                                aria-label={`Close terminal ${term.alias}`}
+                                className="inline-flex h-6 w-6 shrink-0 cursor-pointer items-center justify-center rounded text-[11px] hover:text-[#f7768e]"
+                                style={{ color: activeTheme.fgDim }}
+                              >
+                                <X className="h-3 w-3" aria-hidden="true" />
+                              </button>
+                            )}
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </div>
                 </div>
               )}
             </div>
@@ -474,6 +865,20 @@ export function WorkbenchPreview() {
             </span>
           </div>
           <div className="flex items-center gap-3" style={{ color: activeTheme.fg }}>
+            {zoomPercent !== 100 && (
+              <button
+                type="button"
+                onClick={() => setZoomPercent(100)}
+                aria-label={`Current zoom ${zoomPercent} percent, click to reset`}
+                className="cursor-pointer rounded-sm px-1.5 py-0.5 font-bold"
+                style={{
+                  backgroundColor: activeTheme.cursorLine,
+                  color: activeTheme.accent,
+                }}
+              >
+                {zoomPercent}%
+              </button>
+            )}
             <span>Spaces: {activeFile.spaces}</span>
             <span>UTF-8</span>
             <span className="font-semibold">{activeFile.language}</span>

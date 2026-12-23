@@ -2,8 +2,9 @@ export const SITE_CONFIG = {
   name: "vcode",
   tagline: "VS Code inside your terminal, built for fullstack and blockchain.",
   description:
-    "100% free and open source Rust terminal IDE. Zero Vim modes, full VS Code theme compatibility, Open VSX extensions, Bun linters, and built-in Solana/Anchor and Solidity security tooling.",
-  version: "0.4.0",
+    "100% free and open source Rust terminal IDE (v0.6.0). Zero Vim modes, VS Code color and icon themes, multi-cursor, split panes, GitLens diff, multi-session terminal with aliases, native incremental LSP, Bun linters, and Solana/Anchor plus Solidity security tooling.",
+  version: "0.6.0",
+  binarySize: "6.5 MB",
   githubRepoUrl: "https://github.com/victoraranguren/vcode",
   webRepoUrl: "https://github.com/victoraranguren/vcode-web",
   installCommand:

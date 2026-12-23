@@ -13,26 +13,27 @@ export function Hero() {
             <VCodeLogo size={56} />
             <div className="space-y-0.5">
               <p className="font-mono text-xs font-semibold uppercase tracking-widest text-[var(--accent-primary)]">
-                Rust Terminal IDE · Open Source
+                Rust Terminal IDE · v{SITE_CONFIG.version} · Open Source
               </p>
               <p className="text-sm text-[var(--fg-secondary)]">
-                MIT / Apache-2.0 · Zero paywalls
+                MIT / Apache-2.0 · {SITE_CONFIG.binarySize} static binary · Zero paywalls
               </p>
             </div>
           </div>
 
-          <h1 className="text-4xl font-bold tracking-tight text-[var(--fg-primary)] sm:text-5xl lg:text-[3.4rem] lg:leading-[1.08]">
+          <h1 className="text-balance text-4xl font-bold tracking-tight text-[var(--fg-primary)] sm:text-5xl lg:text-[3.3rem] lg:leading-[1.08]">
             VS Code inside your terminal.{" "}
             <span className="text-[var(--accent-primary)]">Zero Vim modes.</span>
           </h1>
 
           <p className="max-w-xl text-base leading-relaxed text-[var(--fg-secondary)] sm:text-lg">
-            Get Neovim speed, exotic aesthetics, and Telescope workflows with native VS Code
-            shortcuts, full VS Code theme compatibility, Bun linters, and a live Blockchain Mode
-            built for Solana/Anchor and Solidity.
+            Native Rust speed with the VS Code muscle memory you already have: color and icon
+            themes, multi-cursor editing, split panes, GitLens blame and diffs, multi-session
+            terminals with aliases, incremental LSP, Bun linters, and live Blockchain Mode for
+            Solana/Anchor and Solidity.
           </p>
 
-          <div className="max-w-xl space-y-2.5 pt-1">
+          <div className="w-full space-y-2.5 pt-1">
             <CopyCommand
               command={SITE_CONFIG.installCommand}
               label="installation command"
@@ -80,8 +81,9 @@ export function Hero() {
                 </h3>
               </div>
               <p className="mt-2 text-sm leading-relaxed text-[var(--fg-secondary)]">
-                Modeless editing, mouse scrolling, Open VSX themes with full tokenColors,
-                integrated PTY shell, and Bun-powered TS, JS, Next.js, Rust, and Go linters.
+                Modeless editing with multi-cursor, 50/50 split panes, resizable explorer, VS Code
+                color and icon themes, Ctrl+Scroll zoom, GitLens blame/diff, multi-session PTY
+                terminals with aliases, incremental LSP, and Bun linters.
               </p>
             </div>
 
@@ -96,8 +98,9 @@ export function Hero() {
                 </h3>
               </div>
               <p className="mt-2 text-sm leading-relaxed text-[var(--fg-secondary)]">
-                Real-time Solana/Anchor and Solidity security checks, inline Account byte and
-                Rent calculators, EVM storage slot packing hints, and CI-ready{" "}
+                Native Solidity 0.8.x highlighting, comment and test-aware Solana/Anchor and EVM
+                security rules, inline Account byte and Rent calculators, storage slot packing
+                hints, and headless CI checks via{" "}
                 <code className="font-mono text-xs text-[var(--accent-web3)]">
                   vcode audit --ci
                 </code>

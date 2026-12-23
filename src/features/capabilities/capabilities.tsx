@@ -1,9 +1,12 @@
 import {
   Blocks,
-  Cpu,
+  Code2,
+  Columns2,
   FolderTree,
+  GitBranch,
   Layers,
   Palette,
+  PanelLeft,
   ShieldAlert,
   Terminal,
   Zap,
@@ -14,40 +17,58 @@ import { CopyCommand } from "@/shared/components/copy-command";
 
 const CORE_CAPABILITIES = [
   {
-    icon: Terminal,
-    title: "100% Modeless VS Code Flow",
+    icon: Columns2,
+    title: "Multi-Cursor, Split Panes & Word Wrap",
     description:
-      "Open any file and type right away. Standard Ctrl+S, Ctrl+C/X/V, Ctrl+Z/Y, Shift+Arrows, bracket wrapping, and full mouse scrolling with vertical scrollbar.",
+      "Edit multiple occurrences at once (Ctrl+D, Alt+Click) with single-step atomic Undo/Redo, split files side by side (Ctrl+\\), and toggle visual Word Wrap (Alt+Z) with accurate mouse hit-testing.",
   },
   {
     icon: Palette,
-    title: "Full VS Code Theme Compatibility",
+    title: "VS Code Color & Icon Themes",
     description:
-      "Loads both UI colors and syntax tokenColors (with include inheritance) from Open VSX extensions and auto-discovers themes installed in ~/.vscode/extensions.",
+      "Loads UI colors, full tokenColors with include inheritance, and VS Code contributes.iconThemes (including SVG color extraction for Material Icon Theme) auto-discovered from ~/.vscode/extensions with live preview.",
   },
   {
     icon: Zap,
-    title: "Native LSP + Bun-Accelerated Linters",
+    title: "Incremental LSP + Bun Linters",
     description:
-      "Built-in JSON-RPC LSP client for rust-analyzer, vtsls/typescript-language-server, gopls, and solidity-language-server (autocomplete, hover, F12/Ctrl+Click definition) paired with Bun linters.",
+      "Built-in JSON-RPC LSP for rust-analyzer, vtsls, gopls, and solidity-language-server using incremental didChange sync, 80 ms debounce, and UTF-16 column mapping alongside ultra-fast Bun linters.",
+  },
+  {
+    icon: GitBranch,
+    title: "GitLens Inline Blame & Diff Viewer",
+    description:
+      "Inspect commit author and timestamp inline on the active line, review changed files in Source Control (Ctrl+Shift+G), open unified diffs (Alt+D), and track per-line git gutter markers live.",
+  },
+  {
+    icon: Terminal,
+    title: "VS Code Multi-Session Terminal",
+    description:
+      "Spawn multiple independent PTY shells with [+ New] or Alt+N, rename any session inline with [Alias] or F2, switch or kill sessions from the right-hand sidebar, and browse 500 lines of interactive scrollback.",
+  },
+  {
+    icon: PanelLeft,
+    title: "Resizable Sidebar & Live Font Zoom",
+    description:
+      "Drag the Explorer border (16 to 64 cols) or use Alt+Shift+Arrows, persisted in config.json. Zoom in and out with Ctrl+Scroll or Ctrl+=/Ctrl+- with real live font IPC on Alacritty and Kitty.",
+  },
+  {
+    icon: FolderTree,
+    title: "Async Cancelable Grep & Fuzzy Finder",
+    description:
+      "Ctrl+P fuzzy finder walks repositories respecting .gitignore with syntax-highlighted previews. Ctrl+Shift+F runs background cancelable workspace search with Alt+R regex mode.",
   },
   {
     icon: Blocks,
     title: "Open VSX Marketplace Built In",
     description:
-      "Press Ctrl+Shift+X to search open-vsx.org, download .vsix themes live, and install ultra-fast Bun linters directly into your workflow.",
+      "Press Ctrl+Shift+X to search open-vsx.org, download .vsix color themes and icon packs (Material Icon Theme, vscode-icons, Symbols), and install Bun-powered linters live.",
   },
   {
-    icon: FolderTree,
-    title: "Telescope Fuzzy Finder & Grep",
+    icon: Code2,
+    title: "Native Solidity 0.8.x & Pure-Rust Core",
     description:
-      "Ctrl+P and Ctrl+Shift+F walk your repo respecting .gitignore with a live syntax-highlighted preview pane right beside the match list.",
-  },
-  {
-    icon: Cpu,
-    title: "Integrated PTY Shell & GitSigns",
-    description:
-      "Run cargo test, forge test, or pnpm dev inside the docked PTY terminal (Ctrl+J) while tracking per-line git gutter markers in real time.",
+      "Ships with custom Solidity 0.8.x syntax highlighting alongside Rust, TypeScript, Next.js, and Go, plus zero-spawn pure-Rust $PATH resolution inside a single 6.5 MB binary.",
   },
 ] as const;
 
@@ -62,7 +83,7 @@ const BLOCKCHAIN_RULES = [
       "SOL-005: Unchecked arithmetic on balances, fees, supply, or amounts",
       "SOL-006 & SOL-007: Raw CPI program ID checks and canonical PDA bump validation",
     ],
-    lens: "Inline #[account] Borsh byte size (+8 discriminator) and estimated Solana Rent in SOL.",
+    lens: "Inline #[account] Borsh byte size (+8 discriminator) and estimated Solana Rent in SOL. Brace-scoped #[cfg(test)] modules and comments are skipped cleanly.",
   },
   {
     chain: "Solidity / EVM",
@@ -74,7 +95,7 @@ const BLOCKCHAIN_RULES = [
       "EVM-005: Floating Solidity pragma pinning reminder",
       "EVM-006 & EVM-007: Fixed 2300 gas stipend (.transfer/.send) and unchecked blocks",
     ],
-    lens: "Inline contract Storage Slot calculator detecting packable variables that waste ~20k gas per slot.",
+    lens: "Inline contract Storage Slot calculator detecting packable state variables that waste ~20k gas per slot while ignoring comments, strings, and nested struct/enum definitions.",
   },
 ] as const;
 
@@ -130,8 +151,8 @@ export function Capabilities() {
               <p className="text-sm leading-relaxed text-[var(--fg-secondary)] sm:text-base">
                 Toggle Blockchain Mode anytime with Alt+B or launch with{" "}
                 <code className="font-mono text-xs text-[var(--fg-primary)]">vcode --web3 .</code>.
-                Inspect vulnerabilities, Rent costs, and EVM storage slots while writing code, or
-                run headless pre-audits in CI.
+                Comment and string-aware rules inspect vulnerabilities, Rent costs, and EVM
+                storage slots as you type, or run headless pre-audits in CI.
               </p>
             </div>
             <div className="w-full max-w-sm">

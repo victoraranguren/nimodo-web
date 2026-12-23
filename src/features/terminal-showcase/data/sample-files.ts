@@ -6,6 +6,8 @@ export type PreviewThemeId =
   | "dracula"
   | "gruvbox";
 
+export type PreviewIconThemeId = "material" | "default";
+
 export interface PreviewTheme {
   id: PreviewThemeId;
   label: string;
@@ -167,6 +169,7 @@ export interface CodeSpan {
 export interface SampleLine {
   number: number;
   gitSign?: "added" | "modified";
+  gitBlame?: string;
   spans: readonly CodeSpan[];
   web3Lens?: {
     text: string;
@@ -184,6 +187,10 @@ export interface SampleLine {
 export interface SampleFile {
   id: string;
   name: string;
+  folder: string;
+  materialIconColor: string;
+  materialFolderColor: string;
+  materialBadge: string;
   breadcrumb: readonly string[];
   language: string;
   spaces: number;
@@ -192,10 +199,69 @@ export interface SampleFile {
   terminalOutput: readonly string[];
 }
 
+export interface PreviewTerminalSession {
+  id: string;
+  alias: string;
+  lines: readonly string[];
+}
+
+export const INITIAL_TERMINAL_SESSIONS: readonly PreviewTerminalSession[] = [
+  {
+    id: "term-1",
+    alias: "zsh",
+    lines: [
+      "$ vcode audit .",
+      "Security Grade: C (High risks)",
+      "[HIGH] SOL-005 programs/treasury/src/vault.rs:11 -> Use .checked_sub()",
+      "VaultState: 49 B (8 disc + 41) · Rent ~0.00123 SOL",
+    ],
+  },
+  {
+    id: "term-2",
+    alias: "anvil",
+    lines: [
+      "$ anvil --port 8545 --block-time 2",
+      "Listening on 127.0.0.1:8545 (Chain ID 31337)",
+      "$ forge test -vv",
+      "[PASS] test_DepositUpdatesAssets() (gas: 43,190)",
+    ],
+  },
+];
+
+export const EXTRA_TERMINAL_TEMPLATES: readonly Omit<PreviewTerminalSession, "id">[] = [
+  {
+    alias: "bun-lint",
+    lines: [
+      "$ bun x oxlint src/ && tsc --noEmit",
+      "Finished in 14ms via Bun · 0 errors, 0 warnings",
+    ],
+  },
+  {
+    alias: "anchor-test",
+    lines: [
+      "$ anchor test --skip-local-validator",
+      "  treasury_vault: 12 passing (640ms)",
+    ],
+  },
+  {
+    alias: "git-diff",
+    lines: [
+      "$ git status -sb",
+      "## main...origin/main",
+      " M programs/treasury/src/vault.rs",
+      "?? contracts/src/Treasury.sol",
+    ],
+  },
+];
+
 export const SAMPLE_FILES: readonly SampleFile[] = [
   {
     id: "vault-rs",
     name: "vault.rs",
+    folder: "programs/src",
+    materialIconColor: "#FF7043",
+    materialFolderColor: "#4CAF50",
+    materialBadge: "RS",
     breadcrumb: ["programs", "treasury", "src", "vault.rs"],
     language: "Rust",
     spaces: 4,
@@ -257,6 +323,7 @@ export const SAMPLE_FILES: readonly SampleFile[] = [
       { number: 9, spans: [] },
       {
         number: 10,
+        gitBlame: "Victor, 2h ago · withdraw handler",
         spans: [
           { text: "pub fn ", kind: "keyword" },
           { text: "withdraw", kind: "fn" },
@@ -281,7 +348,7 @@ export const SAMPLE_FILES: readonly SampleFile[] = [
           web3Only: true,
           code: "SOL-005",
           source: "vcode-web3 (Solana/Anchor)",
-          message: "[HIGH] Potential unchecked arithmetic on financial variable",
+          message: "[HIGH] Unchecked arithmetic on balance",
         },
       },
       {
@@ -292,9 +359,7 @@ export const SAMPLE_FILES: readonly SampleFile[] = [
       },
       {
         number: 13,
-        spans: [
-          { text: "    Ok(())", kind: "type" },
-        ],
+        spans: [{ text: "    Ok(())", kind: "type" }],
       },
       { number: 14, spans: [{ text: "}", kind: "plain" }] },
     ],
@@ -308,6 +373,10 @@ export const SAMPLE_FILES: readonly SampleFile[] = [
   {
     id: "treasury-sol",
     name: "Treasury.sol",
+    folder: "contracts/src",
+    materialIconColor: "#0288D1",
+    materialFolderColor: "#E0AF68",
+    materialBadge: "SOL",
     breadcrumb: ["contracts", "src", "Treasury.sol"],
     language: "Solidity",
     spaces: 4,
@@ -372,6 +441,7 @@ export const SAMPLE_FILES: readonly SampleFile[] = [
       { number: 8, spans: [] },
       {
         number: 9,
+        gitBlame: "Victor, 45m ago · treasury sweep",
         spans: [
           { text: "    function ", kind: "keyword" },
           { text: "sweep", kind: "fn" },
@@ -385,9 +455,7 @@ export const SAMPLE_FILES: readonly SampleFile[] = [
       {
         number: 10,
         gitSign: "modified",
-        spans: [
-          { text: "        require(tx.origin == owner);", kind: "plain" },
-        ],
+        spans: [{ text: "        require(tx.origin == owner);", kind: "plain" }],
         diagnostic: {
           severity: "error",
           web3Only: true,
@@ -399,7 +467,10 @@ export const SAMPLE_FILES: readonly SampleFile[] = [
       {
         number: 11,
         spans: [
-          { text: "        (bool ok, ) = to.call{value: totalAssets}(\"\");", kind: "plain" },
+          {
+            text: '        (bool ok, ) = to.call{value: totalAssets}("");',
+            kind: "plain",
+          },
         ],
       },
       {
@@ -419,6 +490,10 @@ export const SAMPLE_FILES: readonly SampleFile[] = [
   {
     id: "route-ts",
     name: "route.ts",
+    folder: "src/app/api",
+    materialIconColor: "#3178C6",
+    materialFolderColor: "#4FC3F7",
+    materialBadge: "TS",
     breadcrumb: ["src", "app", "api", "rates", "route.ts"],
     language: "TypeScript",
     spaces: 2,
@@ -430,7 +505,7 @@ export const SAMPLE_FILES: readonly SampleFile[] = [
           { text: "import ", kind: "keyword" },
           { text: "{ NextResponse } ", kind: "plain" },
           { text: "from ", kind: "keyword" },
-          { text: "\"next/server\"", kind: "string" },
+          { text: '"next/server"', kind: "string" },
           { text: ";", kind: "plain" },
         ],
       },
@@ -440,7 +515,7 @@ export const SAMPLE_FILES: readonly SampleFile[] = [
           { text: "import ", kind: "keyword" },
           { text: "{ z } ", kind: "plain" },
           { text: "from ", kind: "keyword" },
-          { text: "\"zod\"", kind: "string" },
+          { text: '"zod"', kind: "string" },
           { text: ";", kind: "plain" },
         ],
       },
@@ -456,9 +531,9 @@ export const SAMPLE_FILES: readonly SampleFile[] = [
         number: 5,
         spans: [
           { text: "  pair: z.enum([", kind: "plain" },
-          { text: "\"SOL/USDC\"", kind: "string" },
+          { text: '"SOL/USDC"', kind: "string" },
           { text: ", ", kind: "plain" },
-          { text: "\"ETH/USDC\"", kind: "string" },
+          { text: '"ETH/USDC"', kind: "string" },
           { text: "]),", kind: "plain" },
         ],
       },
@@ -467,6 +542,7 @@ export const SAMPLE_FILES: readonly SampleFile[] = [
       {
         number: 8,
         gitSign: "modified",
+        gitBlame: "Victor, 1d ago · zod rate guard",
         spans: [
           { text: "export async function ", kind: "keyword" },
           { text: "GET", kind: "fn" },
@@ -487,9 +563,15 @@ export const SAMPLE_FILES: readonly SampleFile[] = [
       {
         number: 10,
         spans: [
-          { text: "  const ", kind: "keyword" },
-          { text: "parsed = QuerySchema.safeParse({ pair: url.searchParams.get(", kind: "plain" },
-          { text: "\"pair\"", kind: "string" },
+          {
+            text: "  const ",
+            kind: "keyword",
+          },
+          {
+            text: "parsed = QuerySchema.safeParse({ pair: url.searchParams.get(",
+            kind: "plain",
+          },
+          { text: '"pair"', kind: "string" },
           { text: ") });", kind: "plain" },
         ],
       },
@@ -500,7 +582,7 @@ export const SAMPLE_FILES: readonly SampleFile[] = [
           { text: "(!parsed.success) ", kind: "plain" },
           { text: "return ", kind: "keyword" },
           { text: "NextResponse.json({ error: ", kind: "plain" },
-          { text: "\"invalid pair\"", kind: "string" },
+          { text: '"invalid pair"', kind: "string" },
           { text: " }, { status: 400 });", kind: "plain" },
         ],
       },
@@ -508,7 +590,10 @@ export const SAMPLE_FILES: readonly SampleFile[] = [
         number: 12,
         spans: [
           { text: "  return ", kind: "keyword" },
-          { text: "NextResponse.json({ ok: true, pair: parsed.data.pair });", kind: "plain" },
+          {
+            text: "NextResponse.json({ ok: true, pair: parsed.data.pair });",
+            kind: "plain",
+          },
         ],
       },
       { number: 13, spans: [{ text: "}", kind: "plain" }] },

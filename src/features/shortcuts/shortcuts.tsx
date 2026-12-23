@@ -2,40 +2,69 @@
 
 import { useState } from "react";
 
+type ShortcutCategory =
+  | "Editing"
+  | "Navigation"
+  | "LSP"
+  | "Git"
+  | "Terminal"
+  | "Web3"
+  | "Layout";
+
 interface ShortcutItem {
   keys: string;
   action: string;
-  category: "Navigation" | "Editing" | "LSP" | "Diagnostics" | "Web3" | "Layout";
+  category: ShortcutCategory;
 }
 
 const SHORTCUTS: readonly ShortcutItem[] = [
-  { keys: "Ctrl+Space", action: "LSP Autocomplete (auto-triggers on . and ::)", category: "LSP" },
-  { keys: "F12 / Ctrl+Click", action: "LSP Go to Definition", category: "LSP" },
-  { keys: "F3 / Alt+H", action: "LSP Hover Documentation", category: "LSP" },
-  { keys: "Alt+Backspace", action: "Jump Back to Previous Location", category: "LSP" },
-  { keys: "Ctrl+P", action: "Quick Open File (fuzzy + live preview)", category: "Navigation" },
-  { keys: "Ctrl+Shift+P / F1", action: "Command Palette & VS Code Themes", category: "Navigation" },
-  { keys: "Ctrl+Shift+F", action: "Search Across Workspace (Grep)", category: "Navigation" },
-  { keys: "Ctrl+G", action: "Go to Line", category: "Navigation" },
-  { keys: "Ctrl+Shift+X", action: "Open VSX Extensions & Bun Linters", category: "Layout" },
-  { keys: "Ctrl+B", action: "Toggle File Explorer Sidebar", category: "Layout" },
-  { keys: "Ctrl+` / Ctrl+J", action: "Toggle Integrated PTY Terminal", category: "Layout" },
-  { keys: "Ctrl+Q / Alt+F4", action: "Quit vcode (or click × Quit / ⏻)", category: "Layout" },
-  { keys: "Ctrl+Shift+M", action: "Toggle Problems / Linters Panel", category: "Diagnostics" },
-  { keys: "F6", action: "Run Linters Manually (Bun / Cargo / Go / Forge)", category: "Diagnostics" },
-  { keys: "Alt+B", action: "Toggle Standard / Blockchain Mode", category: "Web3" },
-  { keys: "Ctrl+Shift+B", action: "Open Blockchain Security & Rent/Slot Inspector", category: "Web3" },
+  { keys: "Ctrl+D / Alt+Click", action: "Multi-Cursor: add next match or cursor at click (Esc resets)", category: "Editing" },
+  { keys: "Ctrl+\\ / Alt+\\", action: "Toggle 50/50 Split Editor Pane / Switch Active Pane", category: "Layout" },
+  { keys: "Alt+Z", action: "Toggle Visual Word Wrap with accurate mouse mapping", category: "Editing" },
+  { keys: "Ctrl+Z / Ctrl+Y", action: "Atomic Grouped Undo / Redo (single step for Replace All & Multi-Cursor)", category: "Editing" },
   { keys: "Ctrl+S / Ctrl+Shift+S", action: "Save Current File / Save All", category: "Editing" },
   { keys: "Ctrl+C / X / V", action: "Copy / Cut / Paste (System + OSC 52)", category: "Editing" },
-  { keys: "Ctrl+Z / Ctrl+Y", action: "Undo / Redo", category: "Editing" },
   { keys: "Ctrl+/", action: "Toggle Line or Block Comment", category: "Editing" },
   { keys: "Alt+Up / Alt+Down", action: "Move Line Up or Down", category: "Editing" },
   { keys: "Shift+Alt+Down", action: "Duplicate Line Down", category: "Editing" },
   { keys: "Ctrl+F / Ctrl+H", action: "Find and Replace in Current File", category: "Editing" },
-  { keys: "Alt+T / F2", action: "Cycle Color Theme / Open Shortcuts Help", category: "Layout" },
+  { keys: "Ctrl+Space", action: "LSP Autocomplete (auto-triggers on . and ::)", category: "LSP" },
+  { keys: "F12 / Ctrl+Click", action: "LSP Go to Definition (UTF-16 safe)", category: "LSP" },
+  { keys: "F3 / Alt+H", action: "LSP Hover Documentation", category: "LSP" },
+  { keys: "Alt+Backspace", action: "Jump Back to Previous Location", category: "LSP" },
+  { keys: "F6", action: "Run Linters Manually (Bun / Cargo / Go / Forge)", category: "LSP" },
+  { keys: "Ctrl+P", action: "Quick Open File (fuzzy + live syntax preview)", category: "Navigation" },
+  { keys: "Ctrl+Shift+P / F1", action: "Command Palette, Color Themes & VS Code Icon Themes", category: "Navigation" },
+  { keys: "Ctrl+Shift+F (Alt+R)", action: "Async Cancelable Workspace Search (Alt+R toggles Regex)", category: "Navigation" },
+  { keys: "Ctrl+G", action: "Go to Line", category: "Navigation" },
+  { keys: "Ctrl+Shift+G", action: "Open Git Source Control Panel", category: "Git" },
+  { keys: "Alt+D", action: "Open Unified Git Diff Viewer for Active File", category: "Git" },
+  { keys: "Ctrl+` / Ctrl+J", action: "Toggle Integrated Multi-Session PTY Terminal", category: "Terminal" },
+  { keys: "Alt+N / Ctrl+Shift+W", action: "Create New Terminal Session / Close Active Session", category: "Terminal" },
+  { keys: "F2 (in Terminal)", action: "Rename Active Terminal Alias Inline", category: "Terminal" },
+  { keys: "Alt+Up / Alt+Down (Terminal)", action: "Switch Between Active Terminal Sessions", category: "Terminal" },
+  { keys: "Shift+PgUp / PgDn / End", action: "Scroll 500-Line Terminal Scrollback / Return to Live", category: "Terminal" },
+  { keys: "Alt+Shift+Left / Right", action: "Resize File Explorer Sidebar (or drag its right border)", category: "Layout" },
+  { keys: "Ctrl+Scroll / Ctrl+= / - / 0", action: "Zoom In / Out / Reset (Live Alacritty & Kitty IPC)", category: "Layout" },
+  { keys: "Alt+T", action: "Open Color Theme Picker with Live Preview", category: "Layout" },
+  { keys: "Ctrl+Shift+X", action: "Open VSX Marketplace (Color Themes, Icon Themes, Bun Linters)", category: "Layout" },
+  { keys: "Ctrl+B", action: "Toggle File Explorer Sidebar", category: "Layout" },
+  { keys: "Ctrl+Shift+M", action: "Toggle Problems / Linters Panel", category: "Layout" },
+  { keys: "Ctrl+Q / Alt+F4", action: "Quit vcode (or click × Quit / power button)", category: "Layout" },
+  { keys: "Alt+B", action: "Toggle Standard / Blockchain Mode", category: "Web3" },
+  { keys: "Ctrl+Shift+B", action: "Open Blockchain Security & Rent/Slot Inspector", category: "Web3" },
 ];
 
-const CATEGORIES = ["All", "LSP", "Navigation", "Editing", "Diagnostics", "Web3", "Layout"] as const;
+const CATEGORIES = [
+  "All",
+  "Editing",
+  "Navigation",
+  "LSP",
+  "Git",
+  "Terminal",
+  "Web3",
+  "Layout",
+] as const;
 
 export function Shortcuts() {
   const [category, setCategory] = useState<(typeof CATEGORIES)[number]>("All");

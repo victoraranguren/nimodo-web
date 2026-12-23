@@ -1,3 +1,4 @@
+import { Benchmarks } from "@/features/benchmarks";
 import { Capabilities } from "@/features/capabilities";
 import { Hero } from "@/features/hero";
 import { Shortcuts } from "@/features/shortcuts";
@@ -12,6 +13,7 @@ export default function HomePage() {
         <Hero />
         <TerminalShowcase />
         <Capabilities />
+        <Benchmarks />
         <Shortcuts />
       </main>
       <SiteFooter />
