@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { ArrowDown, Github, ShieldCheck, Terminal } from "lucide-react";
 
 import { SITE_CONFIG } from "@/core/site-config";
@@ -110,6 +111,17 @@ export function Hero() {
           </div>
         </aside>
       </div>
+
+      <figure className="mt-12 overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-elevated)] shadow-2xl">
+        <Image
+          src="/hero-banner.png"
+          alt="nimodo terminal IDE running in Alacritty showing the Welcome screen and Solidity editor with Material Icon Theme and One Dark Pro"
+          width={1920}
+          height={1080}
+          priority
+          className="block h-auto w-full"
+        />
+      </figure>
     </section>
   );
 }
