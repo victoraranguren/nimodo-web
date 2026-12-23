@@ -110,16 +110,11 @@ export function Hero() {
     <section className="mx-auto max-w-6xl px-6 pb-16 pt-14 sm:pt-20">
       <div className="grid items-center gap-12 lg:grid-cols-[0.95fr_1.15fr] lg:gap-10">
         <div className="min-w-0 space-y-6">
-          <div className="flex items-center gap-4">
-            <NimodoLogo size={54} />
-            <div className="space-y-0.5">
-              <p className="font-mono text-xs font-semibold uppercase tracking-widest text-[var(--accent-primary)]">
-                Rust Terminal IDE · v{SITE_CONFIG.version} · Open Source
-              </p>
-              <p className="text-sm text-[var(--fg-secondary)]">
-                MIT / Apache-2.0 · {SITE_CONFIG.binarySize} static binary · Zero paywalls
-              </p>
-            </div>
+          <div className="flex items-center gap-3.5">
+            <NimodoLogo size={48} />
+            <span className="font-mono text-3xl font-bold tracking-tight text-[var(--fg-primary)]">
+              nimodo
+            </span>
           </div>
 
           <h1 className="text-balance text-4xl font-bold tracking-tight text-[var(--fg-primary)] sm:text-5xl lg:text-[3.35rem] lg:leading-[1.06]">
