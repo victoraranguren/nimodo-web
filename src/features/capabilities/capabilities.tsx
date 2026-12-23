@@ -27,9 +27,9 @@ const CORE_CAPABILITIES = [
   },
   {
     icon: Zap,
-    title: "Bun-Accelerated Polyglot Linters",
+    title: "Native LSP + Bun-Accelerated Linters",
     description:
-      "Background diagnostics for TypeScript, JavaScript, Next.js (Oxlint, Biome, TSC, ESLint, Bun), Rust (Cargo/Clippy), Go (golangci-lint, go vet), Solidity (Forge), and JSON.",
+      "Built-in JSON-RPC LSP client for rust-analyzer, vtsls/typescript-language-server, gopls, and solidity-language-server (autocomplete, hover, F12/Ctrl+Click definition) paired with Bun linters.",
   },
   {
     icon: Blocks,

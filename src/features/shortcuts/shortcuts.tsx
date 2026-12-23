@@ -5,10 +5,14 @@ import { useState } from "react";
 interface ShortcutItem {
   keys: string;
   action: string;
-  category: "Navigation" | "Editing" | "Diagnostics" | "Web3" | "Layout";
+  category: "Navigation" | "Editing" | "LSP" | "Diagnostics" | "Web3" | "Layout";
 }
 
 const SHORTCUTS: readonly ShortcutItem[] = [
+  { keys: "Ctrl+Space", action: "LSP Autocomplete (auto-triggers on . and ::)", category: "LSP" },
+  { keys: "F12 / Ctrl+Click", action: "LSP Go to Definition", category: "LSP" },
+  { keys: "F3 / Alt+H", action: "LSP Hover Documentation", category: "LSP" },
+  { keys: "Alt+Backspace", action: "Jump Back to Previous Location", category: "LSP" },
   { keys: "Ctrl+P", action: "Quick Open File (fuzzy + live preview)", category: "Navigation" },
   { keys: "Ctrl+Shift+P / F1", action: "Command Palette & VS Code Themes", category: "Navigation" },
   { keys: "Ctrl+Shift+F", action: "Search Across Workspace (Grep)", category: "Navigation" },
@@ -31,7 +35,7 @@ const SHORTCUTS: readonly ShortcutItem[] = [
   { keys: "Alt+T / F2", action: "Cycle Color Theme / Open Shortcuts Help", category: "Layout" },
 ];
 
-const CATEGORIES = ["All", "Navigation", "Editing", "Diagnostics", "Web3", "Layout"] as const;
+const CATEGORIES = ["All", "LSP", "Navigation", "Editing", "Diagnostics", "Web3", "Layout"] as const;
 
 export function Shortcuts() {
   const [category, setCategory] = useState<(typeof CATEGORIES)[number]>("All");
