@@ -25,9 +25,9 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/hero-banner.png",
-        width: 1920,
-        height: 1080,
+        url: "/og-banner.jpg",
+        width: 1280,
+        height: 720,
         alt: "nimodo — VS Code inside your terminal. Zero Vim modes.",
       },
     ],
@@ -36,7 +36,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "nimodo | VS Code Inside Your Terminal",
     description: SITE_CONFIG.description,
-    images: ["/hero-banner.png"],
+    images: ["/og-banner.jpg"],
   },
 };
 

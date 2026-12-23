@@ -61,7 +61,7 @@ export function Hero() {
               className="inline-flex min-h-11 items-center gap-2 rounded-md border border-[var(--border-strong)] bg-[var(--surface-elevated)] px-5 text-sm font-medium text-[var(--fg-primary)] transition-colors hover:border-[var(--accent-primary)]"
             >
               <ArrowDown className="h-4 w-4" aria-hidden="true" />
-              <span>Try Interactive Demo</span>
+              <span>View Real Captures</span>
             </a>
           </div>
         </div>
@@ -114,7 +114,7 @@ export function Hero() {
 
       <figure className="mt-12 overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-elevated)] shadow-2xl">
         <Image
-          src="/hero-banner.png"
+          src="/hero-banner.webp"
           alt="nimodo terminal IDE running in Alacritty showing the Welcome screen and Solidity editor with Material Icon Theme and One Dark Pro"
           width={1920}
           height={1080}

@@ -20,7 +20,7 @@ export function SiteHeader() {
             href="#preview"
             className="text-[var(--fg-secondary)] transition-colors hover:text-[var(--fg-primary)]"
           >
-            Interactive Demo
+            Captures
           </a>
           <a
             href="#architecture"

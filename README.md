@@ -6,7 +6,7 @@ Official website and interactive showcase for **[nimodo](https://github.com/vict
 
 - **Next.js 15 (App Router, React 19)** + **TypeScript strict** (`noUncheckedIndexedAccess: true`) + **Tailwind CSS v4**
 - Organized with **Screaming Architecture + Scope Rule** (`src/app`, `src/core`, `src/features`, `src/shared`)
-- Includes the official `nimodo` SVG logo ([public/logo.svg](public/logo.svg)), verified release benchmarks, and an interactive `v0.6.0` workbench preview (6 built-in themes, VS Code Material Icon Theme toggle, draggable resizable Explorer sidebar, zoom controls, Standard / Blockchain Mode toggle, GitLens blame, and multi-session terminal with custom aliases)
+- Includes the official `nimodo` SVG logo ([public/logo.svg](public/logo.svg)), WebP-optimized hero banner and real Alacritty captures, verified release benchmarks, and full VS Code keybinding reference
 
 ## Scripts
 
